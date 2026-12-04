@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Notifications — KODEX Studio">
+    <title>Notifications — KODEX Studio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/notifications.css">
+    <script src="../assets/js/sidebar-role.js"></script>
+</head>
+
+<body>
+    <button class="sidebar-toggle-mobile" id="sidebarToggle">☰</button>
+
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-header">
+                    <img src="../assets/images/logo.png" alt="KODEX logo" class="sidebar-logo"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'58\' height=\'58\' viewBox=\'0 0 58 58\'%3E%3Crect width=\'58\' height=\'58\' rx=\'14\' fill=\'%231D4ED8\'/%3E%3Ctext x=\'29\' y=\'38\' fill=\'white\' font-size=\'24\' font-weight=\'800\' text-anchor=\'middle\'%3EKX%3C/text%3E%3C/svg%3E'">
+                    <div style="display:flex;flex-direction:column;line-height:1.15;">
+                        <span class="sidebar-brand">KODEX</span>
+                        <span class="sidebar-brand-sub">AI Code Studio</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-user">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Crect width=%2246%22 height=%2246%22 rx=%2212%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2230%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22700%22%3EU%3C/text%3E%3C/svg%3E"
+                        class="user-avatar-sm" alt="user">
+                    <div class="user-info-sm">
+                        <h4 id="sidebarUserName">User</h4>
+                        <p id="sidebarUserUsername">@user</p>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item"><a href="./dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                        <li class="sidebar-item"><a href="./admin-panel.html"><i class="fas fa-shield-alt"></i> Admin Panel</a></li>
+                        <li class="sidebar-item"><a href="./courses.html"><i class="fas fa-book-open"></i> Courses</a></li>
+                        <li class="sidebar-item"><a href="./challenges.html"><i class="fas fa-bullseye"></i> Challenges</a></li>
+                        <li class="sidebar-item"><a href="./editor.html"><i class="fas fa-code"></i> Code Editor</a></li>
+                        <li class="sidebar-item"><a href="./submissions.html"><i class="fas fa-history"></i> Submissions</a></li>
+                        <li class="sidebar-item"><a href="./leaderboard.html"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="./profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+                        <li class="sidebar-item"><a href="./edit-profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
+                        <li class="sidebar-item"><a href="./notifications.html" class="active"><i class="fas fa-bell"></i> Notifications <span class="badge badge-danger">3</span></a></li>
+                        <li class="sidebar-item"><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="main" id="mainContent">
+            <div class="top-bar">
+                <div class="page-title"><h1>Notifications</h1></div>
+                <div class="header-actions">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" placeholder="Search notifications..." id="globalSearch">
+                        <span class="search-shortcut">&#8984;K</span>
+                    </div>
+                    <div class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i><span class="badge-count">3</span>
+                    </div>
+                    <div class="user-menu" id="userMenu">
+                        <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Crect width=%2246%22 height=%2246%22 rx=%2212%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2230%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22700%22%3EU%3C/text%3E%3C/svg%3E" class="user-avatar">
+                        <span class="user-name" id="headerUserName">User</span>
+                        <div class="user-dropdown">
+                            <a href="./profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="./settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notifications-header">
+                <div class="notifications-info">
+                    <div class="notifications-icon-box"><i class="fas fa-bell"></i></div>
+                    <div class="notifications-text">
+                        <h2>Your Notifications</h2>
+                        <p>Stay updated with your latest KODEX Studio milestones and alerts</p>
+                    </div>
+                </div>
+                <div class="notifications-actions">
+                    <button class="btn btn-outline btn-sm" onclick="markAllAsRead()"><i class="fas fa-check-double"></i> Mark All as Read</button>
+                    <button class="btn btn-primary btn-sm" onclick="clearAll()"><i class="fas fa-trash"></i> Clear All</button>
+                </div>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterNotifications('all')"><i class="fas fa-list"></i> All Notifications</button>
+                <button class="filter-tab" onclick="filterNotifications('unread')"><i class="fas fa-envelope"></i> Unread</button>
+                <button class="filter-tab" onclick="filterNotifications('achievement')"><i class="fas fa-trophy"></i> Achievements</button>
+                <button class="filter-tab" onclick="filterNotifications('course')"><i class="fas fa-book"></i> Courses</button>
+                <button class="filter-tab" onclick="filterNotifications('challenge')"><i class="fas fa-code"></i> Challenges</button>
+            </div>
+
+            <div id="notificationsContainer">
+                <div style="text-align:center;padding:3rem;color:var(--kx-text-muted);">
+                    <i class="fas fa-spinner fa-spin" style="font-size:2rem;margin-bottom:1rem;display:block;color:var(--kx-cobalt);"></i>
+                    Loading notifications...
+                </div>
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-state-icon"><i class="fas fa-inbox"></i></div>
+                <h3>No Notifications</h3>
+                <p>You're all caught up! Check back later for new updates.</p>
+                <button class="btn btn-primary" onclick="window.location.href='./dashboard.html'"><i class="fas fa-home"></i> Go to Dashboard</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/toast-system.js"></script>
+    <script src="../assets/js/command-palette.js"></script>
+    <script src="../assets/js/auth-check.js"></script>
+    <script src="../assets/js/api-client.js"></script>
+    <script src="../assets/js/notifications.js"></script>
+</body>
+
+</html>

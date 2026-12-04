@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Help Center - KODEX Studio">
+    <title>Help Center &middot; KODEX Studio</title>
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+
+    <!-- Google Font & Font Awesome -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link rel="stylesheet" href="../assets/css/help.css">
+    <script src="../assets/js/sidebar-role.js"></script>
+</head>
+
+<body>
+    <button class="sidebar-toggle-mobile" id="sidebarToggle">&#9776;</button>
+
+    <div class="app">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-header">
+                    <img src="../assets/images/logo.png" alt="KODEX Studio logo" class="sidebar-logo"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'58\' height=\'58\' viewBox=\'0 0 58 58\'%3E%3Ccircle cx=\'29\' cy=\'29\' r=\'29\' fill=\'%231D4ED8\'/%3E%3Ctext x=\'29\' y=\'39\' fill=\'white\' font-size=\'26\' font-weight=\'800\' text-anchor=\'middle\'%3EK%3C/text%3E%3C/svg%3E'">
+                    <div style="display:flex;flex-direction:column;line-height:1.15;">
+                        <span class="sidebar-brand">KODEX</span>
+                        <span style="font-size:0.62rem;font-weight:700;color:#64748B;letter-spacing:0.12em;text-transform:uppercase;-webkit-text-fill-color:#64748B;">AI Code Studio</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-user">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Ccircle cx=%2223%22 cy=%2223%22 r=%2223%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2231%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22600%22%3EU%3C/text%3E%3C/svg%3E"
+                        class="user-avatar-sm" alt="user">
+                    <div class="user-info-sm">
+                        <h4>User</h4>
+                        <p>@user</p>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item"><a href="./dashboard.html"><i class="fas fa-chart-pie"></i>
+                                Dashboard</a></li>
+                        <li class="sidebar-item"><a href="./admin-panel.html"><i class="fas fa-shield-alt"></i> Admin Panel</a></li>
+                        <li class="sidebar-item"><a href="./courses.html"><i class="fas fa-book-open"></i> Courses</a>
+                        </li>
+                        <li class="sidebar-item"><a href="./challenges.html"><i class="fas fa-bullseye"></i> Challenges
+                                </a></li>
+                        <li class="sidebar-item"><a href="./editor.html"><i class="fas fa-code"></i> Code Editor</a>
+                        </li>
+                        <li class="sidebar-item"><a href="./submissions.html"><i class="fas fa-history"></i>
+                                Submissions</a></li>
+                        <li class="sidebar-item"><a href="./leaderboard.html"><i class="fas fa-trophy"></i>
+                                Leaderboard</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="./profile.html"><i class="fas fa-user-circle"></i> Profile</a>
+                        </li>
+                        <li class="sidebar-item"><a href="./edit-profile.html"><i class="fas fa-user-edit"></i> Edit
+                                Profile</a></li>
+                        <li class="sidebar-item"><a href="./notifications.html"><i class="fas fa-bell"></i>
+                                Notifications <span class="badge badge-danger">3</span></a></li>
+                        <li class="sidebar-item"><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="#" onclick="logout(); return false;"><i
+                                    class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main" id="mainContent">
+            <div class="top-bar">
+                <div class="page-title">
+                    <h1>Help Center</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" placeholder="Search help articles..." id="globalSearch">
+                        <span class="search-shortcut">&#8984;K</span>
+                    </div>
+                    <div class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge-count">3</span>
+                    </div>
+                    <div class="user-menu" id="userMenu">
+                        <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Ccircle cx=%2223%22 cy=%2223%22 r=%2223%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2231%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22600%22%3EU%3C/text%3E%3C/svg%3E"
+                            class="user-avatar" alt="user">
+                        <span class="user-name" id="headerUserName">User</span>
+                        <div class="user-dropdown">
+                            <a href="./profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="./settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Hero -->
+            <div class="help-hero">
+                <h2>How Can We Help You?</h2>
+                <p>Search our knowledge base or browse common topics below</p>
+                <div class="hero-search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="hero-search-input"
+                        placeholder="Search for help articles, tutorials, FAQs..." id="heroSearch">
+                </div>
+            </div>
+
+            <!-- Help Categories -->
+            <div class="help-grid">
+                <div class="help-card">
+                    <div class="help-card-icon cobalt">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Getting Started</h3>
+                    <p>New to KODEX Studio? Learn the basics and start your coding journey.</p>
+                </div>
+
+                <div class="help-card">
+                    <div class="help-card-icon cyan">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Code Editor</h3>
+                    <p>Master our powerful online IDE with shortcuts and advanced features.</p>
+                </div>
+
+                <div class="help-card">
+                    <div class="help-card-icon crimson">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Challenges</h3>
+                    <p>Everything you need to know about solving coding challenges.</p>
+                </div>
+
+                <div class="help-card">
+                    <div class="help-card-icon blue">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Courses</h3>
+                    <p>Learn how to enroll, track progress, and earn certificates.</p>
+                </div>
+
+                <div class="help-card">
+                    <div class="help-card-icon emerald">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Features</h3>
+                    <p>Discover how our AI tutor can help improve your coding skills.</p>
+                </div>
+
+                <div class="help-card">
+                    <div class="help-card-icon tangerine">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <h3>Account & Settings</h3>
+                    <p>Manage your profile, preferences, and subscription settings.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h2><i class="fas fa-question-circle" style="color: var(--accent); margin-right: 0.5rem;"></i>
+                    Frequently Asked Questions</h2>
+
+                <details>
+                    <summary>How do I start learning on KODEX Studio?</summary>
+                    <p>Getting started is easy! Simply browse our course catalog, select a course that interests you,
+                        and click "Enroll Now". Our AI-powered learning system will guide you through each lesson step
+                        by step. You can track your progress on your dashboard and earn badges as you complete
+                        challenges.</p>
+                </details>
+
+                <details>
+                    <summary>What programming languages are supported?</summary>
+                    <p>We currently support Python, JavaScript, C++, Java, and TypeScript. Each language comes with a
+                        comprehensive curriculum covering fundamentals to advanced topics. We're constantly adding new
+                        languages based on community feedback. Premium members get early access to new language courses!
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Is the AI code feedback really free?</summary>
+                    <p>Yes! Basic AI code review and suggestions are completely free for all users. This includes syntax
+                        checking, best practice recommendations, and simple optimization tips. Premium members get
+                        access to advanced features like detailed performance analysis, security audits, and
+                        personalized learning paths.</p>
+                </details>
+
+                <details>
+                    <summary>How does the leaderboard system work?</summary>
+                    <p>The leaderboard ranks users based on XP (experience points) earned from completing challenges,
+                        courses, and daily activities. You earn XP for solving challenges, finishing lessons,
+                        maintaining streaks, and helping other learners. Rankings update in real-time, and top
+                        performers each month receive special badges!</p>
+                </details>
+
+                <details>
+                    <summary>Can I download my course certificates?</summary>
+                    <p>Absolutely! Once you complete a course with a passing grade (70% or higher), you'll receive a
+                        digitally signed certificate. You can download it as a PDF from your profile page and share it
+                        on LinkedIn or other professional networks. Premium members get certificates with additional
+                        verification details.</p>
+                </details>
+
+                <details>
+                    <summary>What's included in the Premium plan?</summary>
+                    <p>Premium membership includes: unlimited access to all courses, advanced AI code analysis, priority
+                        support, exclusive premium challenges, downloadable resources, ad-free experience, early access
+                        to new features, and detailed progress analytics. You also get a special badge on your profile!
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How do I reset my password?</summary>
+                    <p>Click on "Forgot Password" on the login page, enter your email address, and we'll send you a
+                        secure reset link. The link expires after 24 hours for security. If you don't receive the email,
+                        check your spam folder or contact our support team for assistance.</p>
+                </details>
+            </div>
+
+            <!-- Contact Support -->
+            <div class="support-card">
+                <h2><i class="fas fa-headset" style="color: var(--accent);"></i> Still Need Help?</h2>
+                <p>Our support team is here to assist you 24/7. Get in touch and we'll respond within hours!</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="alert('Opening live chat... (Feature coming soon!)')">
+                        <i class="fas fa-comments"></i> Live Chat
+                    </button>
+                    <button class="btn btn-outline" onclick="alert('Opening email form... (Feature coming soon!)')">
+                        <i class="fas fa-envelope"></i> Email Support
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/toast-system.js"></script>
+    <script src="../assets/js/command-palette.js"></script>
+    <script src="../assets/js/auth-check.js"></script>
+    <script src="../assets/js/api-client.js"></script>
+    <script src="../assets/js/help.js"></script>
+
+</body>
+
+</html>

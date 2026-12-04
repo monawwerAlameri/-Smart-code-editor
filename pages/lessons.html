@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Lessons — KODEX Studio">
+    <title>Lesson — KODEX Studio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/lessons.css">
+
+    <style>
+        .lesson-hero {
+            background: var(--kx-grad-banner);
+            border-radius: 22px;
+            padding: 2rem 2.25rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 16px 36px -10px rgba(29, 78, 216, 0.3);
+        }
+        .lesson-hero-content { position: relative; z-index: 1; }
+        .lesson-breadcrumb {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-size: 0.85rem; color: rgba(255, 255, 255, 0.78); margin-bottom: 0.85rem; flex-wrap: wrap;
+        }
+        .lesson-breadcrumb a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
+        .lesson-breadcrumb a:hover { text-decoration: underline; }
+        .lesson-hero h1 { font-size: 1.9rem; font-weight: 800; margin-bottom: 1rem; color: #FFFFFF; }
+        .lesson-badges { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+        .lesson-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.85rem; border-radius: 99px; font-size: 0.82rem; font-weight: 600; background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+        .badge-completed-yes { background: #10B981; color: #fff; border-color: #10B981; }
+
+        .video-wrap {
+            background: #0F172A; border-radius: 18px; overflow: hidden; margin-bottom: 1.5rem;
+            box-shadow: var(--kx-shadow-md); aspect-ratio: 16/9; position: relative;
+        }
+        .video-wrap iframe, .video-wrap video { width: 100%; height: 100%; border: none; display: block; }
+        .video-placeholder-btn {
+            position: absolute; inset: 0; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #1E3A8A, #0284C7); cursor: pointer; text-decoration: none;
+        }
+        .play-circle {
+            width: 76px; height: 76px; border-radius: 50%; background: #FFFFFF;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; color: var(--kx-cobalt); margin-bottom: 1rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+        .video-ext-label { color: rgba(255, 255, 255, 0.85); font-size: 0.9rem; }
+
+        .lesson-content-card {
+            background: #FFFFFF; border-radius: 20px; padding: 2rem; margin-bottom: 1.5rem;
+            box-shadow: var(--kx-shadow-md); border: 1px solid var(--kx-border);
+        }
+        .lesson-content-card h2 { font-size: 1.25rem; color: var(--kx-text-primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .lesson-content-body { color: var(--kx-text-secondary); line-height: 1.85; font-size: 0.97rem; white-space: pre-wrap; word-break: break-word; }
+
+        .lesson-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .btn-complete {
+            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.78rem 1.7rem;
+            border-radius: 12px; font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer;
+            background: var(--kx-grad-mint); color: #fff; box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.45);
+        }
+        .btn-complete.is-done { background: var(--kx-grad-brand); }
+
+        .btn-nav {
+            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.68rem 1.25rem;
+            border-radius: 12px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+            border: 1.5px solid #BFDBFE; background: #FFFFFF; color: var(--kx-cobalt); text-decoration: none;
+        }
+        .btn-nav:hover { background: #EFF6FF; border-color: var(--kx-cobalt); }
+        .btn-nav:disabled, .btn-nav.disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+
+        .ls-card {
+            background: #FFFFFF; border-radius: 20px; padding: 1.5rem; margin-bottom: 1.25rem;
+            box-shadow: var(--kx-shadow-md); border: 1px solid var(--kx-border);
+        }
+        .ls-card h3 { font-size: 1rem; color: var(--kx-text-primary); margin-bottom: 1.15rem; display: flex; align-items: center; gap: 0.5rem; }
+
+        .prog-header { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.85rem; }
+        .prog-bar { height: 8px; background: #E2E8F0; border-radius: 99px; overflow: hidden; }
+        .prog-fill { height: 8px; background: var(--kx-grad-brand); border-radius: 99px; transition: width 0.6s ease; }
+        .prog-text { font-size: 0.8rem; color: var(--kx-text-muted); margin-top: 0.5rem; }
+
+        .module-tree { display: flex; flex-direction: column; gap: 0.5rem; }
+        .mod-header-btn {
+            width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+            padding: 0.6rem 0.75rem; border-radius: 10px; display: flex; align-items: center; gap: 0.5rem;
+            font-size: 0.88rem; font-weight: 700; color: var(--kx-text-primary);
+        }
+        .mod-header-btn:hover { background: #EFF6FF; }
+        .mod-header-btn .mod-arrow { font-size: 0.7rem; margin-left: auto; transition: transform 0.2s; }
+        .mod-header-btn.open .mod-arrow { transform: rotate(90deg); }
+        .mod-lessons { display: none; flex-direction: column; gap: 0.2rem; padding-left: 0.75rem; }
+        .mod-lessons.open { display: flex; }
+
+        .les-link {
+            display: flex; align-items: center; gap: 0.6rem; padding: 0.48rem 0.65rem;
+            border-radius: 8px; font-size: 0.84rem; color: var(--kx-text-secondary); text-decoration: none;
+        }
+        .les-link:hover { background: #EFF6FF; color: var(--kx-cobalt); }
+        .les-link.active-lesson {
+            background: #EFF6FF; color: var(--kx-cobalt); font-weight: 700;
+            border-left: 3px solid var(--kx-cobalt);
+        }
+        .les-link.done-lesson { color: #059669; }
+        .les-check { font-size: 0.75rem; color: #10B981; margin-left: auto; }
+        .les-icon  { font-size: 0.8rem; }
+
+        .lesson-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 300px; color: var(--kx-cobalt); }
+        .lesson-loading i { font-size: 2.8rem; margin-bottom: 1rem; }
+        .lesson-error { background: #FEF2F2; border: 1px solid #FECACA; border-radius: 14px; padding: 2rem; text-align: center; color: #DC2626; }
+    </style>
+    <script src="../assets/js/sidebar-role.js"></script>
+</head>
+
+<body>
+    <button class="sidebar-toggle-mobile" id="sidebarToggle">☰</button>
+
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-header">
+                    <img src="../assets/images/logo.png" alt="KODEX logo" class="sidebar-logo"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'58\' height=\'58\' viewBox=\'0 0 58 58\'%3E%3Crect width=\'58\' height=\'58\' rx=\'14\' fill=\'%231D4ED8\'/%3E%3Ctext x=\'29\' y=\'38\' fill=\'white\' font-size=\'24\' font-weight=\'800\' text-anchor=\'middle\'%3EKX%3C/text%3E%3C/svg%3E'">
+                    <div style="display:flex;flex-direction:column;line-height:1.15;">
+                        <span class="sidebar-brand">KODEX</span>
+                        <span class="sidebar-brand-sub">AI Code Studio</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-user">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Crect width=%2246%22 height=%2246%22 rx=%2212%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2230%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22700%22%3EU%3C/text%3E%3C/svg%3E"
+                        class="user-avatar-sm" alt="user">
+                    <div class="user-info-sm">
+                        <h4 id="sidebarUserName">User</h4>
+                        <p id="sidebarUserUsername">@user</p>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item"><a href="./dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                        <li class="sidebar-item"><a href="./admin-panel.html"><i class="fas fa-shield-alt"></i> Admin Panel</a></li>
+                        <li class="sidebar-item"><a href="./courses.html" class="active"><i class="fas fa-book-open"></i> Courses</a></li>
+                        <li class="sidebar-item"><a href="./challenges.html"><i class="fas fa-bullseye"></i> Challenges</a></li>
+                        <li class="sidebar-item"><a href="./editor.html"><i class="fas fa-code"></i> Code Editor</a></li>
+                        <li class="sidebar-item"><a href="./submissions.html"><i class="fas fa-history"></i> Submissions</a></li>
+                        <li class="sidebar-item"><a href="./leaderboard.html"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="./profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+                        <li class="sidebar-item"><a href="./edit-profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
+                        <li class="sidebar-item"><a href="./notifications.html"><i class="fas fa-bell"></i> Notifications <span class="badge badge-danger">3</span></a></li>
+                        <li class="sidebar-item"><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="main" id="mainContent">
+            <div class="top-bar">
+                <div class="page-title"><h1 id="pageTitle">Lesson</h1></div>
+                <div class="header-actions">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" placeholder="Search..." id="globalSearch">
+                        <span class="search-shortcut">&#8984;K</span>
+                    </div>
+                    <div class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i><span class="badge-count">3</span>
+                    </div>
+                    <div class="user-menu" id="userMenu">
+                        <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Crect width=%2246%22 height=%2246%22 rx=%2212%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2230%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22700%22%3EU%3C/text%3E%3C/svg%3E" class="user-avatar">
+                        <span class="user-name" id="headerUserName">User</span>
+                        <div class="user-dropdown">
+                            <a href="./profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="./settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lessonLoading" class="lesson-loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading lesson...</p>
+            </div>
+
+            <div id="lessonError" class="lesson-error" style="display:none;">
+                <i class="fas fa-exclamation-circle" style="font-size:2rem;margin-bottom:1rem;display:block;"></i>
+                <h3>Lesson not found</h3>
+                <p style="margin-top:0.5rem;">The lesson you're looking for doesn't exist or an error occurred.</p>
+                <a href="./courses.html" class="btn-nav" style="margin-top:1rem;display:inline-flex;">
+                    <i class="fas fa-arrow-left"></i> Back to Courses
+                </a>
+            </div>
+
+            <div id="lessonMain" style="display:none;">
+                <a id="backToCoursLink" href="./courses.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Back to Course
+                </a>
+
+                <div class="lesson-hero">
+                    <div class="lesson-hero-content">
+                        <div class="lesson-breadcrumb">
+                            <a id="breadCrumbCourse" href="./courses.html">Courses</a>
+                            <span>›</span>
+                            <span id="breadCrumbModule">Module</span>
+                            <span>›</span>
+                            <span id="breadCrumbLesson" style="font-weight:700;color:#FDE68A;">Lesson</span>
+                        </div>
+                        <h1 id="lessonHeroTitle">Lesson Title</h1>
+                        <div class="lesson-badges">
+                            <span class="lesson-badge badge-type-video" id="lessonTypeBadge"><i class="fas fa-play-circle"></i> Video</span>
+                            <span class="lesson-badge badge-duration" id="lessonDurationBadge"><i class="fas fa-clock"></i> — min</span>
+                            <span class="lesson-badge badge-completed-yes" id="lessonCompletedBadge" style="display:none;"><i class="fas fa-check-circle"></i> Completed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <div id="videoSection" style="display:none;"><div class="video-wrap" id="videoContainer"></div></div>
+                        <div class="lesson-content-card">
+                            <h2><i class="fas fa-file-alt" style="color:var(--kx-cobalt);"></i> Lesson Content</h2>
+                            <div class="lesson-content-body" id="lessonContent">
+                                <p style="color:var(--kx-text-muted);font-style:italic;">No written content for this lesson yet.</p>
+                            </div>
+                        </div>
+
+                        <div class="lesson-actions">
+                            <button id="prevBtn" class="btn-nav disabled" onclick="goToLesson('prev')"><i class="fas fa-arrow-left"></i> Previous</button>
+                            <button id="markCompleteBtn" class="btn-complete" onclick="markComplete()"><i class="fas fa-check-circle"></i> Mark as Complete</button>
+                            <a href="./editor.html" class="btn-nav"><i class="fas fa-code"></i> Practice in Editor</a>
+                            <button id="nextBtn" class="btn-nav disabled" onclick="goToLesson('next')" style="margin-left:auto;">Next <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="ls-card" id="progressSideCard" style="display:none;">
+                            <h3><i class="fas fa-chart-line" style="color:var(--kx-cobalt);"></i> Course Progress</h3>
+                            <div class="prog-bar-wrap">
+                                <div class="prog-header">
+                                    <span style="color:var(--kx-text-muted);font-size:0.85rem;">Completion</span>
+                                    <span style="color:var(--kx-cobalt);font-weight:700;" id="progressPercent">0%</span>
+                                </div>
+                                <div class="prog-bar"><div class="prog-fill" id="progressFill" style="width:0%;"></div></div>
+                                <p class="prog-text" id="progressText">Loading progress...</p>
+                            </div>
+                        </div>
+
+                        <div class="ls-card">
+                            <h3><i class="fas fa-list" style="color:var(--kx-cobalt);"></i> Course Curriculum</h3>
+                            <div class="module-tree" id="moduleSidebar">
+                                <p style="color:var(--kx-text-muted);font-size:0.9rem;">Loading curriculum...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/toast-system.js"></script>
+    <script src="../assets/js/command-palette.js"></script>
+    <script src="../assets/js/auth-check.js"></script>
+    <script src="../assets/js/api-client.js"></script>
+    <script src="../assets/js/lessons.js"></script>
+</body>
+
+</html>

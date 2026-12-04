@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Settings — KODEX Studio">
+    <title>Settings — KODEX Studio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/settings.css">
+    <script src="../assets/js/sidebar-role.js"></script>
+</head>
+
+<body>
+    <button class="sidebar-toggle-mobile" id="sidebarToggle">☰</button>
+
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-header">
+                    <img src="../assets/images/logo.png" alt="KODEX logo" class="sidebar-logo"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'58\' height=\'58\' viewBox=\'0 0 58 58\'%3E%3Crect width=\'58\' height=\'58\' rx=\'14\' fill=\'%231D4ED8\'/%3E%3Ctext x=\'29\' y=\'38\' fill=\'white\' font-size=\'24\' font-weight=\'800\' text-anchor=\'middle\'%3EKX%3C/text%3E%3C/svg%3E'">
+                    <div style="display:flex;flex-direction:column;line-height:1.15;">
+                        <span class="sidebar-brand">KODEX</span>
+                        <span class="sidebar-brand-sub">AI Code Studio</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-user">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Crect width=%2246%22 height=%2246%22 rx=%2212%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2230%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22700%22%3EU%3C/text%3E%3C/svg%3E"
+                        class="user-avatar-sm" alt="user">
+                    <div class="user-info-sm">
+                        <h4 id="sidebarUserName">User</h4>
+                        <p id="sidebarUserUsername">@user</p>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item"><a href="./dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                        <li class="sidebar-item"><a href="./admin-panel.html"><i class="fas fa-shield-alt"></i> Admin Panel</a></li>
+                        <li class="sidebar-item"><a href="./courses.html"><i class="fas fa-book-open"></i> Courses</a></li>
+                        <li class="sidebar-item"><a href="./challenges.html"><i class="fas fa-bullseye"></i> Challenges</a></li>
+                        <li class="sidebar-item"><a href="./editor.html"><i class="fas fa-code"></i> Code Editor</a></li>
+                        <li class="sidebar-item"><a href="./submissions.html"><i class="fas fa-history"></i> Submissions</a></li>
+                        <li class="sidebar-item"><a href="./leaderboard.html"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="./profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+                        <li class="sidebar-item"><a href="./edit-profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
+                        <li class="sidebar-item"><a href="./notifications.html"><i class="fas fa-bell"></i> Notifications <span class="badge badge-danger">3</span></a></li>
+                        <li class="sidebar-item"><a href="./settings.html" class="active"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="main" id="mainContent">
+            <div class="top-bar">
+                <div class="page-title"><h1>Settings</h1></div>
+                <div class="header-actions">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" placeholder="Search settings..." id="globalSearch">
+                        <span class="search-shortcut">&#8984;K</span>
+                    </div>
+                    <div class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i><span class="badge-count">3</span>
+                    </div>
+                    <div class="user-menu" id="userMenu">
+                        <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Crect width=%2246%22 height=%2246%22 rx=%2212%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2230%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22700%22%3EU%3C/text%3E%3C/svg%3E" class="user-avatar">
+                        <span class="user-name" id="headerUserName">User</span>
+                        <div class="user-dropdown">
+                            <a href="./profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="./settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-block">
+                <div class="welcome-text">
+                    <h2>Account Settings</h2>
+                    <p>Manage your KODEX Studio preferences, security, and notifications</p>
+                </div>
+            </div>
+
+            <div class="settings-grid">
+                <div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-user"></i></div>
+                            <h3 class="card-title">Profile Information</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="settingsFullName" value="" placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="settingsEmail" value="" placeholder="Enter your email">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control" id="settingsUsername" value="" placeholder="Enter your username" readonly>
+                        </div>
+
+                        <button class="btn btn-primary" id="saveProfileBtn" type="button">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-lock"></i></div>
+                            <h3 class="card-title">Change Password</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-control" placeholder="Enter current password">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-control" placeholder="Enter new password">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-control" placeholder="Confirm new password">
+                        </div>
+
+                        <button class="btn btn-primary"><i class="fas fa-key"></i> Update Password</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-sliders-h"></i></div>
+                            <h3 class="card-title">Preferences</h3>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Email Notifications</h4>
+                                <p>Receive email updates about your progress and achievements</p>
+                            </div>
+                            <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>AI Code Feedback</h4>
+                                <p>Enable automatic AI-powered code analysis and suggestions</p>
+                            </div>
+                            <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Push Notifications</h4>
+                                <p>Get notified about new challenges and course updates</p>
+                            </div>
+                            <label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Show Profile Publicly</h4>
+                                <p>Allow other users to view your profile and achievements</p>
+                            </div>
+                            <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                        </div>
+                    </div>
+
+                    <div class="card danger-card">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <h3 class="card-title">Danger Zone</h3>
+                        </div>
+
+                        <p style="margin-bottom: 1.5rem;">
+                            Once you delete your account, there is no going back. All your data,
+                            progress, achievements, and submissions will be permanently deleted.
+                        </p>
+
+                        <button class="btn btn-danger" onclick="confirmDelete()"><i class="fas fa-trash-alt"></i> Delete Account</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                            <h3 class="card-title">Quick Actions</h3>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                            <a href="./edit-profile.html" class="btn btn-outline"><i class="fas fa-user-edit"></i> Edit Profile</a>
+                            <a href="./notifications.html" class="btn btn-outline"><i class="fas fa-bell"></i> Notifications</a>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon"><i class="fas fa-info-circle"></i></div>
+                            <h3 class="card-title">Account Info</h3>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div>
+                                <p style="font-size: 0.82rem; color: var(--kx-text-muted); margin-bottom: 0.2rem;">Member Since</p>
+                                <p style="font-weight: 700; color: var(--kx-text-primary); margin: 0;">January 15, 2024</p>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.82rem; color: var(--kx-text-muted); margin-bottom: 0.2rem;">Account Type</p>
+                                <p style="font-weight: 700; color: var(--kx-text-primary); margin: 0;">KODEX Learner</p>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.82rem; color: var(--kx-text-muted); margin-bottom: 0.2rem;">Total Points</p>
+                                <p style="font-weight: 700; color: var(--kx-cobalt); margin: 0;">2,850 XP</p>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.82rem; color: var(--kx-text-muted); margin-bottom: 0.2rem;">Courses Completed</p>
+                                <p style="font-weight: 700; color: var(--kx-text-primary); margin: 0;">12 / 25</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/toast-system.js"></script>
+    <script src="../assets/js/command-palette.js"></script>
+    <script src="../assets/js/auth-check.js"></script>
+    <script src="../assets/js/api-client.js"></script>
+    <script src="../assets/js/settings.js"></script>
+</body>
+
+</html>

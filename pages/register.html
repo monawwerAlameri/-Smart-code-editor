@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your free KODEX Studio account and start learning programming with AI-powered feedback">
+    <title>Register — KODEX Studio</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="../assets/js/sidebar-role.js"></script>
+</head>
+
+<body>
+    <div class="auth-page">
+        <a href="../index.html" class="auth-back-link">
+            <span>←</span> Back to Home
+        </a>
+
+        <div class="auth-card">
+            <div class="auth-sidebar">
+                <div class="auth-sidebar-content">
+                    <div class="auth-brand-pill">KODEX STUDIO</div>
+                    <img src="../assets/images/hero.png" alt="Registration Illustration" class="auth-illustration">
+                    <h2>Join KODEX Studio</h2>
+                    <p>Start your journey to becoming a confident, modern software developer today.</p>
+                </div>
+            </div>
+
+            <div class="auth-form-side">
+                <div class="auth-form-container">
+                    <h1 class="auth-header-text">Create Account</h1>
+                    <p class="auth-sub-text">Set up your free KODEX Studio learner profile</p>
+
+                    <form id="registerForm" onsubmit="handleRegister(event)">
+                        <div class="auth-input-group">
+                            <span class="auth-input-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </span>
+                            <input type="text" id="fullName" class="auth-input" placeholder="Your full name" required minlength="3" autocomplete="name">
+                        </div>
+
+                        <div class="auth-input-group">
+                            <span class="auth-input-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </span>
+                            <input type="email" id="email" class="auth-input" placeholder="Your e-mail" required autocomplete="email">
+                        </div>
+
+                        <div class="auth-input-group">
+                            <span class="auth-input-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </span>
+                            <input type="text" id="username" class="auth-input" placeholder="Username" required minlength="4" pattern="[a-zA-Z0-9_]+" autocomplete="username">
+                        </div>
+
+                        <div class="auth-input-group">
+                            <span class="auth-input-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </span>
+                            <input type="password" id="password" class="auth-input" placeholder="Create password" required minlength="8" autocomplete="new-password" oninput="checkPasswordStrength()">
+                            <span class="password-toggle" onclick="togglePassword('password')">
+                                <svg id="icon-password" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="password-strength">
+                            <div class="strength-bar" id="strength1"></div>
+                            <div class="strength-bar" id="strength2"></div>
+                            <div class="strength-bar" id="strength3"></div>
+                            <div class="strength-bar" id="strength4"></div>
+                            <span id="strengthText" style="font-size: 0.75rem; color: var(--kx-text-muted); margin-left: 5px; min-width: 60px; font-weight: 600;"></span>
+                        </div>
+
+                        <div id="alertMessage" style="display: none; background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; padding: 10px 14px; border-radius: 12px; margin-bottom: 18px; font-size: 0.9rem; font-weight: 600;"></div>
+
+                        <div class="auth-actions">
+                            <button type="submit" class="btn-auth-primary">
+                                <span id="registerBtnText">Create Account</span>
+                                <span id="registerSpinner" style="display: none;">Creating...</span>
+                            </button>
+                            <a href="./login.html" class="btn-auth-secondary">Sign In</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/api-client.js"></script>
+    <script src="../assets/js/register.js"></script>
+</body>
+
+</html>

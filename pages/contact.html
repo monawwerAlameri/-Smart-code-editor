@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact KODEX Studio — Get in touch with our team">
+    <title>Contact Us — KODEX Studio</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/home-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Cairo:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .contact-hero {
+            background: var(--kx-grad-banner);
+            color: white;
+            padding: 140px 0 76px;
+            text-align: center;
+            position: relative;
+        }
+        .contact-hero h1 {
+            font-size: clamp(2rem, 5vw, 3.1rem);
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 0.75rem;
+        }
+        .contact-hero p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.88);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .contact-body { padding: 72px 0 60px; }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.25rem;
+            align-items: start;
+        }
+        .contact-card {
+            background: #FFFFFF;
+            border-radius: 22px;
+            box-shadow: var(--kx-shadow-md);
+            border: 1px solid var(--kx-border);
+            border-top: 4px solid var(--kx-cobalt);
+            padding: 2.25rem;
+            transition: var(--kx-transition);
+        }
+        .contact-card:hover { transform: translateY(-4px); box-shadow: var(--kx-shadow-lg); }
+        .contact-card h2, .contact-card h3 {
+            font-size: 1.4rem; font-weight: 700; color: var(--kx-text-primary);
+            margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem;
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--kx-text-primary); margin-bottom: 0.45rem; }
+        .form-input, .form-textarea {
+            width: 100%; border: 1.5px solid var(--kx-border); border-radius: 12px;
+            padding: 0.8rem 1rem; font-size: 0.95rem; color: var(--kx-text-primary);
+            font-family: inherit; background: #F8FAFC; transition: var(--kx-transition); outline: none;
+        }
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--kx-cobalt); background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(29,78,216,0.12);
+        }
+        .form-textarea { resize: vertical; min-height: 135px; }
+        .required-star { color: var(--kx-tangerine); }
+        .btn-contact-submit {
+            width: 100%; background: var(--kx-grad-brand); color: #fff; border: none;
+            border-radius: 14px; padding: 0.9rem; font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: var(--kx-transition);
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+            box-shadow: 0 10px 24px -6px rgba(29,78,216,0.45);
+        }
+        .btn-contact-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -4px rgba(29,78,216,0.55); }
+        .btn-contact-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+        #contactFeedback { border-radius: 12px; padding: 0.9rem 1rem; font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem; display: none; }
+        .info-stack { display: flex; flex-direction: column; gap: 1.15rem; }
+        .info-item {
+            display: flex; align-items: center; gap: 1rem; padding: 1rem;
+            border-radius: 14px; background: #F8FAFC; border: 1px solid var(--kx-border); transition: var(--kx-transition);
+        }
+        .info-item:hover { background: #EFF6FF; border-color: #BFDBFE; }
+        .info-icon {
+            width: 50px; height: 50px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; color: #fff;
+        }
+        .info-icon.cobalt    { background: linear-gradient(135deg, #1D4ED8, #0EA5E9); }
+        .info-icon.tangerine { background: linear-gradient(135deg, #F97316, #F59E0B); }
+        .info-icon.emerald   { background: linear-gradient(135deg, #059669, #10B981); }
+        .info-text h4 { font-size: 0.95rem; font-weight: 700; color: var(--kx-text-primary); margin-bottom: 0.15rem; }
+        .info-text p  { font-size: 0.875rem; color: var(--kx-text-secondary); margin: 0; }
+        .social-row { display: flex; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap; }
+        .social-btn {
+            width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.05rem; text-decoration: none; background: #F1F5F9; color: var(--kx-text-secondary);
+            border: 1px solid var(--kx-border); transition: var(--kx-transition);
+        }
+        .social-btn:hover { background: var(--kx-grad-brand); color: #fff; border-color: transparent; transform: translateY(-2px); }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 3px rgba(16,185,129,0.2); display: inline-block; margin-right: 0.5rem; }
+        @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+    </style>
+    <script src="../assets/js/sidebar-role.js"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="../index.html" class="navbar-brand">
+                <img src="../assets/images/logo.png" alt="KODEX Studio Logo" class="navbar-logo">
+                <span class="navbar-brand-text">KODEX</span>
+            </a>
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="navbar-item"><a href="../index.html">Home</a></li>
+                <li class="navbar-item"><a href="../index.html#features">Features</a></li>
+                <li class="navbar-item"><a href="./about.html">About</a></li>
+                <li class="navbar-item"><a href="./contact.html" class="active">Contact</a></li>
+                <li class="navbar-item"><a href="./login.html" class="btn-nav-login">Login</a></li>
+                <li class="navbar-item"><a href="./register.html" class="btn-nav-signup">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="contact-hero">
+        <div class="container">
+            <h1><i class="fa-solid fa-envelope" style="margin-right:0.5rem;"></i> Contact KODEX Studio</h1>
+            <p>Have a question or feedback? Our team is ready to help you every step of the way.</p>
+        </div>
+    </section>
+
+    <div class="contact-body">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h2><i class="fa-solid fa-paper-plane" style="color:var(--kx-cobalt);"></i> Send a Message</h2>
+                    <div id="contactFeedback"></div>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label">Your Name <span class="required-star">*</span></label>
+                            <input type="text" id="contactName" class="form-input" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address <span class="required-star">*</span></label>
+                            <input type="email" id="contactEmail" class="form-input" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <input type="text" id="contactSubject" class="form-input" placeholder="How can we help?">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message <span class="required-star">*</span></label>
+                            <textarea id="contactMessage" class="form-textarea" placeholder="Tell us more about your question or feedback..." required></textarea>
+                        </div>
+                        <button type="submit" id="contactSubmitBtn" class="btn-contact-submit">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <div>
+                    <div class="contact-card" style="margin-bottom:2rem;">
+                        <h3><i class="fa-solid fa-address-card" style="color:var(--kx-cobalt);"></i> Get in Touch</h3>
+                        <div class="info-stack">
+                            <div class="info-item">
+                                <div class="info-icon cobalt"><i class="fa-solid fa-envelope"></i></div>
+                                <div class="info-text">
+                                    <h4>Email</h4>
+                                    <p>support@kodex.studio</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon tangerine"><i class="fa-solid fa-phone"></i></div>
+                                <div class="info-text">
+                                    <h4>Phone</h4>
+                                    <p>+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon emerald"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="info-text">
+                                    <h4>Address</h4>
+                                    <p>123 Tech Street, Silicon Valley, CA 94025</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <h3><i class="fa-solid fa-share-nodes" style="color:var(--kx-cobalt);"></i> Follow Us</h3>
+                        <p style="font-size:0.9rem;">Stay updated with our latest Python courses and KODEX Studio releases.</p>
+                        <div class="social-row">
+                            <a href="#" class="social-btn" title="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+                            <a href="#" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-btn" title="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-btn" title="Discord"><i class="fab fa-discord"></i></a>
+                        </div>
+                        <div style="margin-top:1.5rem;padding-top:1.1rem;border-top:1px solid var(--kx-border);display:flex;align-items:center;gap:0.5rem;">
+                            <span class="status-dot"></span>
+                            <span style="font-size:0.875rem;color:var(--kx-text-primary);font-weight:600;">Support team is online</span>
+                            <span style="font-size:0.8rem;color:var(--kx-text-muted);margin-left:auto;">avg. response &lt; 2h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="grid grid-cols-4">
+                <div class="footer-section">
+                    <h4>KODEX Studio</h4>
+                    <p>An intelligent Python coding studio combining interactive execution with AI-powered diagnostics.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#features">Features</a></li>
+                        <li><a href="./courses.html">Courses</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="./login.html">Login</a></li>
+                        <li><a href="./register.html">Sign Up</a></li>
+                        <li><a href="./dashboard.html">Dashboard</a></li>
+                        <li><a href="./editor.html">Code Editor</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>support@kodex.studio</p>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div style="border-top:1px solid var(--kx-border);margin-top:2.5rem;padding-top:1.75rem;text-align:center;">
+                <p style="color:var(--kx-text-muted);margin:0;">&copy; 2026 KODEX Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/api-client.js"></script>
+    <script>
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+
+        const navbarToggle = document.getElementById('navbarToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+        if (navbarToggle && navbarMenu) {
+            navbarToggle.addEventListener('click', () => {
+                navbarMenu.classList.toggle('active');
+                document.body.style.overflow = navbarMenu.classList.contains('active') ? 'hidden' : '';
+            });
+            navbarMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navbarMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+        }
+
+        function _showFeedback(message, type) {
+            const el = document.getElementById('contactFeedback');
+            if (!el) return;
+            el.textContent = message;
+            el.style.display = 'block';
+            el.style.background = type === 'success' ? '#ECFDF5' : '#FEF2F2';
+            el.style.color  = type === 'success' ? '#059669' : '#DC2626';
+            el.style.border = `1px solid ${type === 'success' ? '#A7F3D0' : '#FECACA'}`;
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name    = document.getElementById('contactName')?.value.trim();
+            const email   = document.getElementById('contactEmail')?.value.trim();
+            const subject = document.getElementById('contactSubject')?.value.trim();
+            const message = document.getElementById('contactMessage')?.value.trim();
+            const btn     = document.getElementById('contactSubmitBtn');
+
+            if (!name || !email || !message) {
+                _showFeedback('Please fill in all required fields.', 'error');
+                return;
+            }
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...'; }
+            try {
+                const res = await window.API.contact.send({ name, email, subject, message });
+                _showFeedback(res.message || 'Your message has been sent successfully!', 'success');
+                e.target.reset();
+            } catch (err) {
+                _showFeedback(err.message || 'Failed to send message. Please try again.', 'error');
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message'; }
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Course Details — KODEX Studio">
+    <title>Course Detail — KODEX Studio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/course-detail.css">
+    <script src="../assets/js/sidebar-role.js"></script>
+</head>
+
+<body>
+    <button class="sidebar-toggle-mobile" id="sidebarToggle">☰</button>
+
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-header">
+                    <img src="../assets/images/logo.png" alt="KODEX logo" class="sidebar-logo"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'58\' height=\'58\' viewBox=\'0 0 58 58\'%3E%3Crect width=\'58\' height=\'58\' rx=\'14\' fill=\'%231D4ED8\'/%3E%3Ctext x=\'29\' y=\'38\' fill=\'white\' font-size=\'24\' font-weight=\'800\' text-anchor=\'middle\'%3EKX%3C/text%3E%3C/svg%3E'">
+                    <div style="display:flex;flex-direction:column;line-height:1.15;">
+                        <span class="sidebar-brand">KODEX</span>
+                        <span class="sidebar-brand-sub">AI Code Studio</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-user">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Crect width=%2246%22 height=%2246%22 rx=%2212%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2230%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22700%22%3EU%3C/text%3E%3C/svg%3E"
+                        class="user-avatar-sm" alt="user">
+                    <div class="user-info-sm">
+                        <h4 id="sidebarUserName">User</h4>
+                        <p id="sidebarUserUsername">@user</p>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item"><a href="./dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                        <li class="sidebar-item"><a href="./admin-panel.html"><i class="fas fa-shield-alt"></i> Admin Panel</a></li>
+                        <li class="sidebar-item"><a href="./courses.html" class="active"><i class="fas fa-book-open"></i> Courses</a></li>
+                        <li class="sidebar-item"><a href="./challenges.html"><i class="fas fa-bullseye"></i> Challenges</a></li>
+                        <li class="sidebar-item"><a href="./editor.html"><i class="fas fa-code"></i> Code Editor</a></li>
+                        <li class="sidebar-item"><a href="./submissions.html"><i class="fas fa-history"></i> Submissions</a></li>
+                        <li class="sidebar-item"><a href="./leaderboard.html"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="./profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+                        <li class="sidebar-item"><a href="./edit-profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
+                        <li class="sidebar-item"><a href="./notifications.html"><i class="fas fa-bell"></i> Notifications <span class="badge badge-danger">3</span></a></li>
+                        <li class="sidebar-item"><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="main" id="mainContent">
+            <div class="top-bar">
+                <div class="page-title">
+                    <h1>Course Details</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" placeholder="Search courses, lessons..." id="globalSearch">
+                        <span class="search-shortcut">&#8984;K</span>
+                    </div>
+                    <div class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge-count">3</span>
+                    </div>
+                    <div class="user-menu" id="userMenu">
+                        <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Crect width=%2246%22 height=%2246%22 rx=%2212%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2230%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22700%22%3EU%3C/text%3E%3C/svg%3E"
+                            class="user-avatar">
+                        <span class="user-name" id="headerUserName">User</span>
+                        <div class="user-dropdown">
+                            <a href="./profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="./settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="./courses.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Courses</a>
+
+            <div class="course-hero">
+                <div class="hero-content">
+                    <div class="course-badges">
+                        <span class="course-badge badge-level" id="courseLevelBadge">Beginner Friendly</span>
+                        <span class="course-badge badge-lessons" id="courseLessonsBadge">50 Lessons</span>
+                        <span class="course-badge badge-lessons" id="courseDurationBadge">8 Hours Total</span>
+                    </div>
+
+                    <h1 class="hero-title" id="courseTitle">Python Fundamentals</h1>
+                    <p class="hero-description" id="courseDescription">
+                        Master Python programming from basics to advanced concepts. Learn data structures,
+                        object-oriented programming, file handling, and build real-world projects with AI-powered feedback.
+                    </p>
+
+                    <div class="hero-stats">
+                        <div class="stat-item"><span class="stat-icon">★</span><span class="stat-text" id="courseRatingStat">4.9 (2.5K reviews)</span></div>
+                        <div class="stat-item"><span class="stat-icon"><i class="fas fa-users"></i></span><span class="stat-text" id="courseStudentsStat">15K students enrolled</span></div>
+                        <div class="stat-item"><span class="stat-icon"><i class="fas fa-award"></i></span><span class="stat-text">Certificate included</span></div>
+                    </div>
+
+                    <button class="hero-cta" id="enrollBtn" onclick="handleEnroll()">
+                        <i class="fas fa-play-circle"></i> Start Learning Now
+                    </button>
+                </div>
+                <div id="courseThumbnailWrap" style="display:none;">
+                    <img id="courseThumbnailImg" src="" alt="Course Thumbnail"
+                        style="width:100%;max-width:360px;border-radius:16px;object-fit:cover;box-shadow:0 12px 32px rgba(0,0,0,0.22);">
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div>
+                    <div class="card" style="margin-bottom:1.75rem;">
+                        <h2 class="card-title"><i class="fas fa-book-open" style="color:var(--kx-cobalt);"></i> About This Course</h2>
+                        <p style="line-height: 1.8; margin-bottom: 1rem;">
+                            This comprehensive Python course takes you from absolute beginner to confident programmer.
+                            You'll learn Python syntax, data structures, object-oriented programming, file I/O, and error handling.
+                        </p>
+                        <p style="line-height: 1.8; margin:0;">
+                            With hands-on projects and KODEX AI feedback, you'll gain practical experience for software engineering, data science, and automation.
+                        </p>
+                    </div>
+
+                    <div class="card" style="margin-bottom:1.75rem;">
+                        <h2 class="card-title"><i class="fas fa-sparkles" style="color:var(--kx-tangerine);"></i> What You'll Learn</h2>
+                        <div class="learning-grid">
+                            <div class="learning-item"><span class="learning-check">✓</span><span class="learning-text">Python syntax and core fundamentals</span></div>
+                            <div class="learning-item"><span class="learning-check">✓</span><span class="learning-text">Data structures (lists, dictionaries, sets)</span></div>
+                            <div class="learning-item"><span class="learning-check">✓</span><span class="learning-text">Object-Oriented Programming concepts</span></div>
+                            <div class="learning-item"><span class="learning-check">✓</span><span class="learning-text">File handling and input/output operations</span></div>
+                            <div class="learning-item"><span class="learning-check">✓</span><span class="learning-text">Error handling and debugging techniques</span></div>
+                            <div class="learning-item"><span class="learning-check">✓</span><span class="learning-text">Working with modules and packages</span></div>
+                            <div class="learning-item"><span class="learning-check">✓</span><span class="learning-text">Building real-world Python projects</span></div>
+                            <div class="learning-item"><span class="learning-check">✓</span><span class="learning-text">Best practices and clean code standards</span></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;">
+                            <h2 class="card-title" style="margin:0;"><i class="fas fa-layer-group" style="color:var(--kx-cobalt);"></i> Course Curriculum</h2>
+                            <button id="addModuleBtn" onclick="openAddModuleModal()"
+                                style="display:none;background:var(--kx-grad-brand);color:#fff;border:none;padding:0.55rem 1.15rem;border-radius:10px;font-size:0.85rem;font-weight:700;cursor:pointer;gap:0.4rem;align-items:center;box-shadow:0 6px 16px rgba(29,78,216,0.3);">
+                                <i class="fas fa-plus-circle"></i> Add Module
+                            </button>
+                        </div>
+                        <div class="curriculum-section" id="curriculumContainer">
+                            <div style="text-align:center;padding:2rem;color:var(--kx-text-muted);">
+                                <i class="fas fa-spinner fa-spin" style="font-size:2rem;color:var(--kx-cobalt);"></i>
+                                <p style="margin-top:1rem;">Loading curriculum...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-card-title"><i class="fas fa-gift" style="color:var(--kx-tangerine);"></i> Course Features</h3>
+                        <div class="feature-list">
+                            <div class="feature-item"><span class="feature-icon">📚</span><span class="feature-text">50 Comprehensive Lessons</span></div>
+                            <div class="feature-item"><span class="feature-icon">💻</span><span class="feature-text">Hands-on Coding Practice</span></div>
+                            <div class="feature-item"><span class="feature-icon">🤖</span><span class="feature-text">KODEX AI-Powered Feedback</span></div>
+                            <div class="feature-item"><span class="feature-icon">🎯</span><span class="feature-text">30+ Coding Challenges</span></div>
+                            <div class="feature-item"><span class="feature-icon">🏆</span><span class="feature-text">Certificate of Completion</span></div>
+                            <div class="feature-item"><span class="feature-icon">⏱️</span><span class="feature-text">Lifetime Access</span></div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card" id="progressCard" style="display:none;">
+                        <h3 class="sidebar-card-title"><i class="fas fa-chart-line" style="color:var(--kx-emerald);"></i> Your Progress</h3>
+                        <div class="progress-container">
+                            <div class="progress-header">
+                                <span class="progress-label">Course Completion</span>
+                                <span class="progress-value" id="progressPercent">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                            </div>
+                            <p style="color:var(--kx-text-muted);font-size:0.9rem;margin-top:0.8rem;" id="progressText">Enrolled</p>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-card-title"><i class="fas fa-chalkboard-teacher" style="color:var(--kx-cobalt);"></i> Instructor</h3>
+                        <div class="instructor-info">
+                            <div class="instructor-avatar"><i class="fas fa-user-tie" style="color:#fff;"></i></div>
+                            <div class="instructor-details">
+                                <h4 id="instructorName">Instructor</h4>
+                                <p id="instructorRole">Senior Developer</p>
+                            </div>
+                        </div>
+                        <p class="instructor-bio" id="instructorBio">
+                            Expert developer with experience in software development and teaching.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Module Modal -->
+    <div class="cd-modal-overlay" id="addModuleModal">
+        <div class="cd-modal">
+            <div class="cd-modal-stripe"></div>
+            <button class="cd-modal-close" onclick="closeAddModuleModal()" aria-label="Close">&times;</button>
+            <div class="cd-modal-body">
+                <div class="cd-modal-header">
+                    <div class="cd-modal-icon"><i class="fas fa-layer-group"></i></div>
+                    <h2 class="cd-modal-title">Add New Module</h2>
+                </div>
+                <p class="cd-modal-subtitle">Modules group related lessons into a structured section of the course.</p>
+                <div class="cd-modal-divider"></div>
+                <div id="addModuleFeedback" class="cd-feedback"></div>
+                <form id="addModuleForm">
+                    <div class="cd-form-group">
+                        <label class="cd-label" for="newModuleTitle">Module Title <span class="req">*</span></label>
+                        <input type="text" id="newModuleTitle" class="cd-input" placeholder="e.g. Getting Started with Python" required autocomplete="off">
+                    </div>
+                    <div class="cd-modal-actions">
+                        <button type="button" class="cd-btn-cancel" onclick="closeAddModuleModal()">Cancel</button>
+                        <button type="submit" id="saveModuleBtn" class="cd-btn-save"><i class="fas fa-layer-group"></i> Save Module</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Lesson Modal -->
+    <div class="cd-modal-overlay" id="addLessonModal">
+        <div class="cd-modal wide">
+            <div class="cd-modal-stripe"></div>
+            <button class="cd-modal-close" onclick="closeAddLessonModal()" aria-label="Close">&times;</button>
+            <div class="cd-modal-body">
+                <div class="cd-modal-header">
+                    <div class="cd-modal-icon"><i class="fas fa-play-circle"></i></div>
+                    <h2 class="cd-modal-title">Add New Lesson</h2>
+                </div>
+                <p class="cd-modal-subtitle" id="addLessonModuleLabel">Select a module to add a lesson.</p>
+                <div class="cd-modal-divider"></div>
+                <div id="addLessonFeedback" class="cd-feedback"></div>
+                <form id="addLessonForm" enctype="multipart/form-data">
+                    <div class="cd-form-group">
+                        <label class="cd-label" for="newLessonTitle">Lesson Title <span class="req">*</span></label>
+                        <input type="text" id="newLessonTitle" class="cd-input" placeholder="e.g. Introduction to Variables" required autocomplete="off">
+                    </div>
+                    <div class="cd-grid-2">
+                        <div class="cd-form-group">
+                            <label class="cd-label" for="newLessonType">Lesson Type</label>
+                            <select id="newLessonType" class="cd-select" onchange="onLessonTypeChange()">
+                                <option value="video">Video</option>
+                                <option value="article">Article</option>
+                                <option value="coding">Coding</option>
+                                <option value="quiz">Quiz</option>
+                            </select>
+                        </div>
+                        <div class="cd-form-group">
+                            <label class="cd-label" for="newLessonDuration">Duration (minutes)</label>
+                            <input type="number" id="newLessonDuration" class="cd-input" placeholder="e.g. 15" min="0" value="">
+                        </div>
+                    </div>
+                    <div class="cd-form-group" id="lessonVideoUrlGroup">
+                        <label class="cd-label" for="newLessonVideo">
+                            <i class="fab fa-youtube" style="color:#EF4444;margin-right:4px;"></i>
+                            Video URL <span style="font-weight:400;color:var(--kx-text-muted);margin-left:4px;">(YouTube or direct link)</span>
+                        </label>
+                        <input type="url" id="newLessonVideo" class="cd-input" placeholder="https://youtube.com/watch?v=...">
+                    </div>
+                    <div class="cd-form-group" id="lessonFileGroup" style="display:none;">
+                        <label class="cd-label">
+                            <i class="fas fa-paperclip" style="color:var(--kx-cobalt);margin-right:4px;"></i>
+                            Attach File <span style="font-weight:400;color:var(--kx-text-muted);margin-left:4px;">(PDF, TXT, DOCX, PPTX, image, ZIP)</span>
+                        </label>
+                        <label id="fileDropZone" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;border:2px dashed #93C5FD;border-radius:12px;padding:1.5rem;cursor:pointer;background:#EFF6FF;"
+                            ondragover="event.preventDefault();this.style.background='#DBEAFE'"
+                            ondragleave="this.style.background='#EFF6FF'"
+                            ondrop="handleFileDrop(event)">
+                            <i class="fas fa-cloud-upload-alt" style="font-size:2rem;color:var(--kx-cobalt);"></i>
+                            <span style="color:var(--kx-cobalt);font-weight:600;font-size:0.9rem;">Click or drag &amp; drop a file</span>
+                            <span id="fileDropLabel" style="color:var(--kx-text-muted);font-size:0.8rem;">No file selected</span>
+                            <input type="file" id="newLessonFile" style="display:none;" accept=".pdf,.txt,.docx,.pptx,.xlsx,.png,.jpg,.jpeg,.gif,.zip,.mp4,.mp3" onchange="onFileSelected(this)">
+                        </label>
+                    </div>
+                    <div class="cd-form-group">
+                        <label class="cd-label" for="newLessonContent">Content / Description <span style="font-weight:400;color:var(--kx-text-muted);">(optional)</span></label>
+                        <textarea id="newLessonContent" class="cd-textarea" rows="3" placeholder="Add notes, key points or a description for this lesson..."></textarea>
+                    </div>
+                    <div class="cd-modal-actions">
+                        <button type="button" class="cd-btn-cancel" onclick="closeAddLessonModal()">Cancel</button>
+                        <button type="submit" id="saveLessonBtn" class="cd-btn-save"><i class="fas fa-plus-circle"></i> Save Lesson</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/toast-system.js"></script>
+    <script src="../assets/js/command-palette.js"></script>
+    <script src="../assets/js/auth-check.js"></script>
+    <script src="../assets/js/api-client.js"></script>
+    <script src="../assets/js/course-detail.js"></script>
+</body>
+
+</html>

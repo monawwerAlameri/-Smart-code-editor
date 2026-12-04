@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Coding Challenges — KODEX Studio">
+    <title>Challenges — KODEX Studio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/challenges.css">
+    <script src="../assets/js/sidebar-role.js"></script>
+</head>
+
+<body>
+    <button class="sidebar-toggle-mobile" id="sidebarToggle">☰</button>
+
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-header">
+                    <img src="../assets/images/logo.png" alt="KODEX logo" class="sidebar-logo"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'58\' height=\'58\' viewBox=\'0 0 58 58\'%3E%3Crect width=\'58\' height=\'58\' rx=\'14\' fill=\'%231D4ED8\'/%3E%3Ctext x=\'29\' y=\'38\' fill=\'white\' font-size=\'24\' font-weight=\'800\' text-anchor=\'middle\'%3EKX%3C/text%3E%3C/svg%3E'">
+                    <div style="display:flex;flex-direction:column;line-height:1.15;">
+                        <span class="sidebar-brand">KODEX</span>
+                        <span class="sidebar-brand-sub">AI Code Studio</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-user">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Crect width=%2246%22 height=%2246%22 rx=%2212%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2230%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22700%22%3EU%3C/text%3E%3C/svg%3E"
+                        class="user-avatar-sm" alt="user">
+                    <div class="user-info-sm">
+                        <h4 id="sidebarUserName">User</h4>
+                        <p id="sidebarUserUsername">@user</p>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item"><a href="./dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                        <li class="sidebar-item"><a href="./admin-panel.html"><i class="fas fa-shield-alt"></i> Admin Panel</a></li>
+                        <li class="sidebar-item"><a href="./courses.html"><i class="fas fa-book-open"></i> Courses</a></li>
+                        <li class="sidebar-item"><a href="./challenges.html" class="active"><i class="fas fa-bullseye"></i> Challenges <span class="badge badge-primary" id="sidebarChallengeCount" style="display:none">0</span></a></li>
+                        <li class="sidebar-item"><a href="./editor.html"><i class="fas fa-code"></i> Code Editor</a></li>
+                        <li class="sidebar-item"><a href="./submissions.html"><i class="fas fa-history"></i> Submissions</a></li>
+                        <li class="sidebar-item"><a href="./leaderboard.html"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="./profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+                        <li class="sidebar-item"><a href="./edit-profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
+                        <li class="sidebar-item"><a href="./notifications.html"><i class="fas fa-bell"></i> Notifications <span class="badge badge-danger">3</span></a></li>
+                        <li class="sidebar-item"><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="main" id="mainContent">
+            <div class="top-bar">
+                <div class="page-title"><h1>Challenges</h1></div>
+                <div class="header-actions">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" placeholder="Search challenges..." id="globalSearch">
+                        <span class="search-shortcut">&#8984;K</span>
+                    </div>
+                    <div class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i><span class="badge-count">3</span>
+                    </div>
+                    <div class="user-menu" id="userMenu">
+                        <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Crect width=%2246%22 height=%2246%22 rx=%2212%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2230%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22700%22%3EU%3C/text%3E%3C/svg%3E" class="user-avatar">
+                        <span class="user-name" id="headerUserName">User</span>
+                        <div class="user-dropdown">
+                            <a href="./profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="./settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-block">
+                <div class="welcome-text">
+                    <h2>Coding Challenges</h2>
+                    <p>Sharpen your problem-solving skills from beginner to expert level on KODEX Studio</p>
+                </div>
+                <button id="addChallengeBtn" onclick="openAddChallengeModal()" class="btn"
+                    style="display:none;background:var(--kx-grad-warm);color:#fff;box-shadow:0 10px 24px rgba(249,115,22,0.35);border:none;padding:0.75rem 1.45rem;border-radius:12px;font-weight:700;font-size:0.9rem;cursor:pointer;gap:0.45rem;">
+                    <i class="fas fa-plus"></i> Add Challenge
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-check"></i></div>
+                    <div class="stat-content"><p>Solved</p><h3 id="statSolved">0</h3></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="stat-content"><p>In Progress</p><h3 id="statInProgress">0</h3></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="stat-content"><p>Remaining</p><h3 id="statRemaining">0</h3></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-content"><p>Total Challenges</p><h3 id="statTotalChallenges">0</h3></div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 2.25rem; padding: 1.35rem;">
+                <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 1rem;">
+                    <input type="text" class="form-control" placeholder="Search challenges..." id="searchInput">
+                    <select class="form-control" id="difficultyFilter">
+                        <option value="">All Difficulties</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                        <option value="expert">Expert</option>
+                    </select>
+                    <select class="form-control" id="topicFilter">
+                        <option value="">All Topics</option>
+                        <option value="arrays">Arrays</option>
+                        <option value="strings">Strings</option>
+                        <option value="algorithms">Algorithms</option>
+                        <option value="data-structures">Data Structures</option>
+                    </select>
+                    <select class="form-control" id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="solved">Solved</option>
+                        <option value="unsolved">Unsolved</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="challengesContainer" style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="text-align:center;padding:4rem;color:var(--kx-text-muted);">
+                    <i class="fas fa-spinner fa-spin" style="font-size:2.5rem;margin-bottom:1.25rem;display:block;color:var(--kx-cobalt);"></i>
+                    <p style="font-weight:600;font-size:1.05rem;">Loading challenges...</p>
+                </div>
+            </div>
+
+            <div class="text-center" style="margin-top: 2.5rem;">
+                <button class="btn btn-outline btn-lg" style="padding: 0.9rem 2.6rem;">Load More Challenges</button>
+            </div>
+        </main>
+    </div>
+
+    <div id="footerContainer"></div>
+
+    <!-- Add Challenge Modal -->
+    <div id="addChallengeModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.55);backdrop-filter:blur(6px);z-index:9999;overflow-y:auto;padding:2rem;">
+        <div style="background:#FFFFFF;border:1px solid var(--kx-border);border-radius:22px;max-width:640px;margin:0 auto;padding:2rem;position:relative;box-shadow:0 28px 60px rgba(15,23,42,0.22);">
+            <button onclick="closeAddChallengeModal()" style="position:absolute;top:1rem;right:1rem;background:#F1F5F9;border:none;width:36px;height:36px;border-radius:10px;font-size:1.3rem;cursor:pointer;color:#64748B;">&times;</button>
+            <h2 style="margin-bottom:1.4rem;color:var(--kx-text-primary);"><i class="fas fa-bullseye" style="color:var(--kx-tangerine);margin-right:0.5rem;"></i>Add New Challenge</h2>
+            <div id="addChallengeFeedback" style="display:none;padding:0.75rem 1rem;border-radius:10px;margin-bottom:1rem;font-weight:600;"></div>
+            <form id="addChallengeForm">
+                <div class="form-group">
+                    <label class="form-label">Challenge Title <span style="color:#EF4444">*</span></label>
+                    <input type="text" id="newChallengeTitle" class="form-control" placeholder="e.g. Two Sum Problem" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description <span style="color:#EF4444">*</span></label>
+                    <textarea id="newChallengeDesc" class="form-control" rows="4" placeholder="Describe the problem clearly..." required></textarea>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Difficulty</label>
+                        <select id="newChallengeDiff" class="form-control">
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                            <option value="expert">Expert</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <input type="text" id="newChallengeCategory" class="form-control" placeholder="e.g. Arrays">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Points</label>
+                        <input type="number" id="newChallengePoints" class="form-control" value="10" min="1" max="1000">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Starter Code</label>
+                    <textarea id="newChallengeCode" class="form-control" rows="5" style="font-family:var(--kx-font-mono);font-size:0.9rem;" placeholder="def solution():&#10;    pass"></textarea>
+                </div>
+                <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:1rem;">
+                    <button type="button" onclick="closeAddChallengeModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" id="saveChallengBtn" class="btn btn-primary"><i class="fas fa-save"></i> Save Challenge</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../assets/js/toast-system.js"></script>
+    <script src="../assets/js/command-palette.js"></script>
+    <script src="../assets/js/auth-check.js"></script>
+    <script src="../assets/js/api-client.js"></script>
+    <script src="../assets/js/challenges.js"></script>
+</body>
+
+</html>

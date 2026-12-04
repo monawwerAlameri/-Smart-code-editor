@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to KODEX Studio — Access your AI-powered coding dashboard">
+    <title>Login — KODEX Studio</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="../assets/js/sidebar-role.js"></script>
+</head>
+
+<body>
+    <div class="auth-page">
+        <a href="../index.html" class="auth-back-link">
+            <span>←</span> Back to Home
+        </a>
+
+        <div class="auth-card">
+            <div class="auth-sidebar">
+                <div class="auth-sidebar-content">
+                    <div class="auth-brand-pill">KODEX STUDIO</div>
+                    <img src="../assets/images/hero.png" alt="Login Illustration" class="auth-illustration">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to continue writing smarter code and completing challenges.</p>
+                </div>
+            </div>
+
+            <div class="auth-form-side">
+                <div class="auth-form-container">
+                    <h1 class="auth-header-text">Sign In</h1>
+                    <p class="auth-sub-text">Enter your credentials to access your KODEX workspace</p>
+
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="auth-input-group">
+                            <span class="auth-input-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </span>
+                            <input type="email" id="email" class="auth-input" placeholder="Your e-mail" required autocomplete="email">
+                        </div>
+
+                        <div class="auth-input-group">
+                            <span class="auth-input-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                            </span>
+                            <input type="password" id="password" class="auth-input" placeholder="Password" required autocomplete="current-password">
+                            <span class="password-toggle" onclick="togglePassword()">
+                                <svg id="toggleIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--kx-text-secondary);">
+                                <input type="checkbox" id="rememberMe">
+                                <span>Remember me</span>
+                            </label>
+                            <a href="./forgot-password.html" style="color: var(--kx-tangerine); font-weight: 600; text-decoration: none;">Forgot Password?</a>
+                        </div>
+
+                        <div id="alertMessage" style="display: none; background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; padding: 10px 14px; border-radius: 12px; margin-bottom: 18px; font-size: 0.9rem; font-weight: 600;"></div>
+
+                        <div class="auth-actions">
+                            <button type="submit" class="btn-auth-primary">
+                                <span id="loginBtnText">Sign In</span>
+                                <span id="loginSpinner" style="display: none;">Signing in...</span>
+                            </button>
+                            <a href="./register.html" class="btn-auth-secondary">Create Account</a>
+                        </div>
+
+                        <div style="margin-top: 1.5rem; padding: 14px 16px; border-radius: 14px; background: #F8FAFC; border: 1px solid #E2E8F0;">
+                            <div style="font-size: 0.78rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
+                                <span>Quick Demo Access</span>
+                                <span style="font-size: 0.72rem; font-weight: 600; color: #1D4ED8;">Click to autofill</span>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                                <button type="button" onclick="fillDemoCredentials('student@kodex.studio', 'student123')" style="padding: 8px 10px; border-radius: 10px; border: 1px solid #BFDBFE; background: #EFF6FF; color: #1D4ED8; font-size: 0.82rem; font-weight: 700; cursor: pointer;">
+                                    Student
+                                </button>
+                                <button type="button" onclick="fillDemoCredentials('teacher@kodex.studio', 'teacher123')" style="padding: 8px 10px; border-radius: 10px; border: 1px solid #A7F3D0; background: #ECFDF5; color: #047857; font-size: 0.82rem; font-weight: 700; cursor: pointer;">
+                                    Teacher
+                                </button>
+                                <button type="button" onclick="fillDemoCredentials('admin@kodex.studio', 'admin123')" style="padding: 8px 10px; border-radius: 10px; border: 1px solid #FED7AA; background: #FFF7ED; color: #C2410C; font-size: 0.82rem; font-weight: 700; cursor: pointer;">
+                                    Admin
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/api-client.js"></script>
+    <script src="../assets/js/login.js"></script>
+</body>
+
+</html>

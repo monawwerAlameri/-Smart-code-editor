@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel &middot; KODEX Studio</title>
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/admin-panel.css">
+    <script src="../assets/js/sidebar-role.js"></script>
+</head>
+<body>
+    <button class="sidebar-toggle-mobile" id="sidebarToggle">☰</button>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-header">
+                    <img src="../assets/images/logo.png" alt="KODEX Studio logo" class="sidebar-logo"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'58\' height=\'58\' viewBox=\'0 0 58 58\'%3E%3Ccircle cx=\'29\' cy=\'29\' r=\'29\' fill=\'%231D4ED8\'/%3E%3Ctext x=\'29\' y=\'39\' fill=\'white\' font-size=\'26\' font-weight=\'800\' text-anchor=\'middle\'%3EK%3C/text%3E%3C/svg%3E'">
+                    <div style="display:flex;flex-direction:column;line-height:1.15;">
+                        <span class="sidebar-brand">KODEX</span>
+                        <span style="font-size:0.62rem;font-weight:700;color:#64748B;letter-spacing:0.12em;text-transform:uppercase;">AI Code Studio</span>
+                    </div>
+                </div>
+                <div class="sidebar-user">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Ccircle cx=%2223%22 cy=%2223%22 r=%2223%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2231%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22600%22%3EU%3C/text%3E%3C/svg%3E" class="user-avatar-sm" alt="user">
+                    <div class="user-info-sm">
+                        <h4 id="sidebarUserName">User</h4>
+                        <p id="sidebarUserUsername">@user</p>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item"><a href="./dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                        <li class="sidebar-item"><a href="./admin-panel.html" class="active"><i class="fas fa-shield-alt"></i> Admin Panel</a></li>
+                        <li class="sidebar-item"><a href="./courses.html"><i class="fas fa-book-open"></i> Courses</a></li>
+                        <li class="sidebar-item"><a href="./challenges.html"><i class="fas fa-bullseye"></i> Challenges </a></li>
+                        <li class="sidebar-item"><a href="./editor.html"><i class="fas fa-code"></i> Code Editor</a></li>
+                        <li class="sidebar-item"><a href="./submissions.html"><i class="fas fa-history"></i> Submissions</a></li>
+                        <li class="sidebar-item"><a href="./leaderboard.html"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="./profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+                        <li class="sidebar-item"><a href="./edit-profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
+                        <li class="sidebar-item"><a href="./notifications.html"><i class="fas fa-bell"></i> Notifications <span class="badge badge-danger">3</span></a></li>
+                        <li class="sidebar-item"><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="main" id="mainContent">
+            <div class="top-bar">
+                <div class="page-title"><h1>Admin Panel</h1></div>
+                <div class="header-actions">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" placeholder="Search users, courses..." data-testid="input-admin-search" id="globalSearch">
+                        <span class="search-shortcut">⌘K</span>
+                    </div>
+                    <div class="notification-bell" id="notificationBell" onclick="window.location.href='notifications.html'">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge-count" id="notifCount" style="display:none">0</span>
+                    </div>
+                    <div class="user-menu" id="userMenu">
+                        <img src="" class="user-avatar" alt="user" data-testid="img-avatar">
+                        <span class="user-name" id="headerUserName" data-testid="text-username">Admin</span>
+                        <div class="user-dropdown">
+                            <a href="./profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="./settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-block hero-section" data-testid="admin-hero">
+                <div class="welcome-text">
+                    <h2><i class="fas fa-shield-alt" style="color: #FDE047; margin-right: 8px;"></i> System Administration</h2>
+                    <p>Complete system overview — manage users, courses, and monitor all platform activity</p>
+                </div>
+            </div>
+
+            <div class="admin-stats-grid" id="adminStatsGrid" data-testid="admin-stats-grid">
+                <div class="admin-stat-card" data-testid="stat-total-users">
+                    <div class="admin-stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="admin-stat-info">
+                        <span class="admin-stat-number" id="statTotalUsers">0</span>
+                        <span class="admin-stat-label">Total Users</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card" data-testid="stat-students">
+                    <div class="admin-stat-icon students"><i class="fas fa-user-graduate"></i></div>
+                    <div class="admin-stat-info">
+                        <span class="admin-stat-number" id="statStudents">0</span>
+                        <span class="admin-stat-label">Students</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card" data-testid="stat-instructors">
+                    <div class="admin-stat-icon instructors"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div class="admin-stat-info">
+                        <span class="admin-stat-number" id="statInstructors">0</span>
+                        <span class="admin-stat-label">Instructors</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card" data-testid="stat-courses">
+                    <div class="admin-stat-icon courses"><i class="fas fa-book"></i></div>
+                    <div class="admin-stat-info">
+                        <span class="admin-stat-number" id="statCourses">0</span>
+                        <span class="admin-stat-label">Courses</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card" data-testid="stat-challenges">
+                    <div class="admin-stat-icon challenges"><i class="fas fa-puzzle-piece"></i></div>
+                    <div class="admin-stat-info">
+                        <span class="admin-stat-number" id="statChallenges">0</span>
+                        <span class="admin-stat-label">Challenges</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card" data-testid="stat-submissions">
+                    <div class="admin-stat-icon submissions"><i class="fas fa-paper-plane"></i></div>
+                    <div class="admin-stat-info">
+                        <span class="admin-stat-number" id="statSubmissions">0</span>
+                        <span class="admin-stat-label">Submissions</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <h2><i class="fas fa-user-plus"></i> User Management</h2>
+                    <button class="admin-btn-primary" id="btnAddUser" data-testid="button-add-user" onclick="openAddUserModal()">
+                        <i class="fas fa-plus"></i> Add User
+                    </button>
+                </div>
+
+                <div class="admin-filters">
+                    <button class="admin-filter-btn active" data-filter="all" data-testid="filter-all">All</button>
+                    <button class="admin-filter-btn" data-filter="student" data-testid="filter-student">Students</button>
+                    <button class="admin-filter-btn" data-filter="instructor" data-testid="filter-instructor">Instructors</button>
+                    <button class="admin-filter-btn" data-filter="admin" data-testid="filter-admin">Admins</button>
+                </div>
+
+                <div class="admin-table-wrapper" data-testid="users-table-wrapper">
+                    <table class="admin-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Points</th>
+                                <th>Submissions</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="admin-cards-wrapper" id="usersCardsWrapper"></div>
+            </div>
+
+
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="addUserModal" style="display:none" data-testid="modal-add-user">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Add New User</h3>
+                <button class="modal-close" onclick="closeAddUserModal()" data-testid="button-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="newUserName" placeholder="Enter full name" data-testid="input-full-name">
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="newUserUsername" placeholder="Enter username" data-testid="input-username">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="newUserEmail" placeholder="Enter email" data-testid="input-email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="newUserPassword" placeholder="Min 6 characters" data-testid="input-password">
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="newUserRole" data-testid="select-role">
+                        <option value="student">Student</option>
+                        <option value="instructor">Instructor</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div id="addUserError" class="form-error" style="display:none"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="admin-btn-secondary" onclick="closeAddUserModal()">Cancel</button>
+                <button type="button" class="admin-btn-primary" id="btnSubmitUser" onclick="submitNewUser()" data-testid="button-submit-user">
+                    <i class="fas fa-check"></i> Create User
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="editUserModal" style="display:none" data-testid="modal-edit-user">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-edit"></i> Edit User</h3>
+                <button class="modal-close" onclick="closeEditUserModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editUserId">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="editUserName" data-testid="input-edit-name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="editUserEmail" data-testid="input-edit-email">
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="editUserRole" data-testid="select-edit-role">
+                        <option value="student">Student</option>
+                        <option value="instructor">Instructor</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div id="editUserError" class="form-error" style="display:none"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="admin-btn-secondary" onclick="closeEditUserModal()">Cancel</button>
+                <button type="button" class="admin-btn-primary" onclick="submitEditUser()" data-testid="button-save-user">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/api-client.js"></script>
+    <script src="../assets/js/auth-check.js"></script>
+    
+    <script src="../assets/js/command-palette.js"></script>
+    <script src="../assets/js/toast-system.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+    <script src="../assets/js/admin-panel.js"></script>
+</body>
+</html>
+
+

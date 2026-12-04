@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Code Editor — KODEX Studio">
+    <title>Code Editor — KODEX Studio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- CodeMirror Resources -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/eclipse.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/monokai.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/material-darker.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/panda-syntax.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/hint/show-hint.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/lint/lint.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/fold/foldgutter.min.css">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/editor-custom.css">
+    <link rel="stylesheet" href="../assets/css/editor.css">
+    <link rel="stylesheet" href="../assets/css/editor-smart.css">
+    <link rel="stylesheet" href="../assets/css/chatbot.css">
+    <script src="../assets/js/sidebar-role.js"></script>
+</head>
+
+<body>
+    <button class="sidebar-toggle-mobile" id="sidebarToggle">☰</button>
+
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-header">
+                    <img src="../assets/images/logo.png" alt="KODEX logo" class="sidebar-logo"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'58\' height=\'58\' viewBox=\'0 0 58 58\'%3E%3Crect width=\'58\' height=\'58\' rx=\'14\' fill=\'%231D4ED8\'/%3E%3Ctext x=\'29\' y=\'38\' fill=\'white\' font-size=\'24\' font-weight=\'800\' text-anchor=\'middle\'%3EKX%3C/text%3E%3C/svg%3E'">
+                    <div style="display:flex;flex-direction:column;line-height:1.15;">
+                        <span class="sidebar-brand">KODEX</span>
+                        <span class="sidebar-brand-sub">AI Code Studio</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-user">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Crect width=%2246%22 height=%2246%22 rx=%2212%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2230%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22700%22%3EU%3C/text%3E%3C/svg%3E"
+                        class="user-avatar-sm" alt="user">
+                    <div class="user-info-sm">
+                        <h4 id="sidebarUserName">User</h4>
+                        <p id="sidebarUserUsername">@user</p>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item"><a href="./dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                        <li class="sidebar-item"><a href="./admin-panel.html"><i class="fas fa-shield-alt"></i> Admin Panel</a></li>
+                        <li class="sidebar-item"><a href="./courses.html"><i class="fas fa-book-open"></i> Courses</a></li>
+                        <li class="sidebar-item"><a href="./challenges.html"><i class="fas fa-bullseye"></i> Challenges</a></li>
+                        <li class="sidebar-item"><a href="./editor.html" class="active"><i class="fas fa-code"></i> Code Editor</a></li>
+                        <li class="sidebar-item"><a href="./submissions.html"><i class="fas fa-history"></i> Submissions</a></li>
+                        <li class="sidebar-item"><a href="./leaderboard.html"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="./profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+                        <li class="sidebar-item"><a href="./edit-profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
+                        <li class="sidebar-item"><a href="./notifications.html"><i class="fas fa-bell"></i> Notifications <span class="badge badge-danger">3</span></a></li>
+                        <li class="sidebar-item"><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="main" id="mainContent">
+            <div class="top-bar">
+                <div class="page-title"><h1>Code Editor</h1></div>
+                <div class="header-actions">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" placeholder="Search challenges, docs..." id="globalSearch">
+                        <span class="search-shortcut">&#8984;K</span>
+                    </div>
+                    <div class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i><span class="badge-count">3</span>
+                    </div>
+                    <div class="user-menu" id="userMenu">
+                        <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Crect width=%2246%22 height=%2246%22 rx=%2212%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2230%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22700%22%3EU%3C/text%3E%3C/svg%3E" class="user-avatar">
+                        <span class="user-name" id="headerUserName">User</span>
+                        <div class="user-dropdown">
+                            <a href="./profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="./settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-block">
+                <div class="welcome-text">
+                    <h2>KODEX AI Code Studio</h2>
+                    <p>Write, execute, and get real-time AI diagnostics on your code</p>
+                </div>
+            </div>
+
+            <div class="code-editor-wrapper">
+                <div class="code-editor-header">
+                    <h2 class="code-editor-title">Interactive Code Playground</h2>
+                    <div class="code-editor-actions">
+                        <button class="editor-btn" onclick="saveCode()"><i class="fas fa-save"></i> Save</button>
+                        <button class="editor-btn editor-btn-primary" onclick="runCode()"><i class="fas fa-play"></i> Run Code</button>
+                        <button class="editor-btn" onclick="analyzeWithAI()"
+                            style="background:var(--kx-grad-warm);color:#fff;border:none;">
+                            <i class="fas fa-wand-magic-sparkles"></i> AI Analyze
+                        </button>
+                        <button class="editor-btn" id="submitChallengeBtn" onclick="submitChallenge()"
+                            style="background:var(--kx-grad-mint);color:#fff;border:none;display:none;">
+                            <i class="fas fa-paper-plane"></i> Submit Challenge
+                        </button>
+                        <button class="editor-btn" onclick="clearEditor()"><i class="fas fa-trash"></i> Clear</button>
+                    </div>
+                </div>
+
+                <div class="editor-toolbar">
+                    <div class="editor-language-selector">
+                        <label for="languageSelect">Language:</label>
+                        <select id="languageSelect" onchange="changeLanguage()">
+                            <option value="python">Python (Active)</option>
+                            <option value="javascript">JavaScript (Soon)</option>
+                            <option value="java">Java (Soon)</option>
+                            <option value="cpp">C++ (Soon)</option>
+                            <option value="html">HTML (Soon)</option>
+                            <option value="css">CSS (Soon)</option>
+                        </select>
+                    </div>
+
+                    <div class="theme-select-wrapper">
+                        <label for="themeSelect" style="color: var(--kx-text-primary); font-size: 0.86rem; font-weight:700; margin-right: 6px;"><i class="fas fa-palette" style="color:var(--kx-cobalt);"></i> Editor Theme:</label>
+                        <select id="themeSelect" class="theme-select" onchange="changeTheme()">
+                            <option value="eclipse" selected>Eclipse (Light)</option>
+                            <option value="dracula">Dracula (Dark)</option>
+                            <option value="monokai">Monokai</option>
+                            <option value="material-darker">Material Darker</option>
+                            <option value="panda-syntax">Panda Syntax</option>
+                        </select>
+                    </div>
+
+                    <div class="editor-settings">
+                        <label class="editor-setting-toggle">
+                            <input type="checkbox" id="lineNumbers" checked onchange="toggleLineNumbers()">
+                            <span>Line Numbers</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="code-editor-container">
+                    <div class="code-editor-panel">
+                        <textarea id="codeInput" name="codeInput"></textarea>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; background: #FFFFFF;">
+                        <div class="code-editor-panel" style="flex: 0 0 auto; height: 160px; border-right: none; border-bottom: 1px solid var(--kx-border);">
+                            <div class="code-editor-panel-header">
+                                <h3 class="code-editor-panel-title" style="color: var(--kx-cobalt);">Custom Input</h3>
+                                <div class="panel-actions"><span style="font-size: 0.75rem; color: var(--kx-text-muted);">For interactive input()</span></div>
+                            </div>
+                            <textarea id="stdInput" style="width: 100%; height: calc(100% - 38px); border: none; padding: 0.9rem; font-family: var(--kx-font-mono); font-size: 13.5px; resize: none; outline: none; overflow-y: auto;" placeholder="Enter input lines, one per input()..."></textarea>
+                        </div>
+
+                        <div class="code-editor-panel" style="flex: 1; border-right: none;">
+                            <div class="code-editor-panel-header">
+                                <h3 class="code-editor-panel-title">Output</h3>
+                                <div class="panel-actions">
+                                    <button class="panel-action-btn" onclick="clearOutput()" title="Clear Output"><i class="fas fa-eraser"></i></button>
+                                    <button class="panel-action-btn" onclick="copyOutput()" title="Copy Output"><i class="fas fa-copy"></i></button>
+                                </div>
+                            </div>
+                            <div id="output" class="output-empty" style="min-height: 250px;">
+                                <p style="color: var(--kx-text-muted); font-style: italic;">
+                                    Click "Run Code" to execute your program.<br>
+                                    Execution output will appear here.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="editor-status-bar">
+                    <div style="display: flex; gap: 1.4rem; align-items:center; flex-wrap:wrap;">
+                        <div class="status-item">
+                            <div class="status-indicator" id="statusIndicator"></div>
+                            <span id="statusText">Ready</span>
+                        </div>
+                        <div class="status-item"><span id="lintBadge"></span></div>
+                        <div class="status-item"><span>Ln <strong id="cursorLine">1</strong>, Col <strong id="cursorCol">1</strong></span></div>
+                        <div class="status-item"><span>Lines: <strong id="lineCount">1</strong></span></div>
+                        <div class="status-item"><span>Chars: <strong id="charCount">0</strong></span></div>
+                        <div class="status-item" id="ollamaStatus" title="Llama AI via Ollama">
+                            <span style="color:var(--kx-text-muted);font-size:0.8rem">Llama AI: <strong id="ollamaStatusText" style="color:var(--kx-cobalt)">checking...</strong></span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <span>Powered by <strong class="gradient-text">KODEX AI Engine</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="aiFeedbackContainer"></div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                <div class="card">
+                    <h4 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+                        <i class="fas fa-book" style="color:var(--kx-cobalt);"></i>
+                        <span>Code Examples</span>
+                    </h4>
+                    <p style="font-size: 0.875rem; margin-bottom: 0.9rem;">Load starter examples to explore</p>
+                    <select id="exampleSelect" class="form-control" onchange="loadExample()">
+                        <option value="">Select an example...</option>
+                        <option value="hello">Hello World</option>
+                        <option value="fibonacci">Fibonacci Sequence</option>
+                        <option value="sorting">Bubble Sort</option>
+                        <option value="calculator">Simple Calculator</option>
+                        <option value="classes">OOP — Classes &amp; Inheritance</option>
+                    </select>
+                </div>
+
+                <div class="card">
+                    <h4 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+                        <i class="fas fa-keyboard" style="color:var(--kx-tangerine);"></i>
+                        <span>Keyboard Shortcuts</span>
+                    </h4>
+                    <div style="font-size: 0.85rem; color: var(--kx-text-secondary); line-height: 1.9;">
+                        <div><kbd style="background:#EFF6FF;color:#1D4ED8;padding:2px 7px;border-radius:5px;border:1px solid #BFDBFE;">Ctrl + Space</kbd> Autocomplete</div>
+                        <div><kbd style="background:#EFF6FF;color:#1D4ED8;padding:2px 7px;border-radius:5px;border:1px solid #BFDBFE;">Ctrl + Enter</kbd> Run Code</div>
+                        <div><kbd style="background:#EFF6FF;color:#1D4ED8;padding:2px 7px;border-radius:5px;border:1px solid #BFDBFE;">Ctrl + S</kbd> Save Code</div>
+                        <div><kbd style="background:#EFF6FF;color:#1D4ED8;padding:2px 7px;border-radius:5px;border:1px solid #BFDBFE;">Ctrl + Shift + K</kbd> Clear Editor</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+                        <i class="fas fa-lightbulb" style="color:var(--kx-emerald);"></i>
+                        <span>Pro Tips</span>
+                    </h4>
+                    <ul style="font-size: 0.86rem; color: var(--kx-text-secondary); line-height: 1.85; margin: 0; padding-left: 1.2rem;">
+                        <li>Use AI Analyze for instant quality scoring</li>
+                        <li>Hover wavy lines to inspect Ruff fixes</li>
+                        <li>Use descriptive function &amp; variable names</li>
+                        <li>Ask the KODEX AI Assistant anytime</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="footerContainer"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/hint/show-hint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/hint/anyword-hint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/lint/lint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/fold/foldcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/fold/foldgutter.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/fold/indent-fold.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/selection/active-line.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/searchcursor.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/search.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/match-highlighter.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/scroll/annotatescrollbar.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/matchesonscrollbar.min.js"></script>
+
+    <script src="../assets/js/toast-system.js"></script>
+    <script src="../assets/js/command-palette.js"></script>
+    <script src="../assets/js/code-templates.js"></script>
+    <script src="../assets/js/auth-check.js"></script>
+    <script src="../assets/js/api-client.js"></script>
+    <script src="../assets/js/editor.js"></script>
+
+    <script>
+    document.addEventListener("keydown", function(e) {
+        if (!window.editor) return;
+        if (e.ctrlKey && e.key === "Enter") { e.preventDefault(); runCode(); }
+        if (e.ctrlKey && e.key === "s")     { e.preventDefault(); saveCode(); }
+        if (e.ctrlKey && e.shiftKey && e.key === "K") { e.preventDefault(); clearEditor(); }
+    });
+
+    (async () => {
+        const el = document.getElementById("ollamaStatusText");
+        if (!el) return;
+        try {
+            const res = await window.API.health();
+            const stat = res.ollama;
+            el.textContent = stat === "online" ? "Online" : "Offline";
+            el.style.color = stat === "online" ? "#059669" : "#DC2626";
+        } catch {
+            el.textContent = "Offline";
+            el.style.color = "#DC2626";
+        }
+    })();
+    </script>
+    <script src="../assets/js/chatbot.js"></script>
+</body>
+
+</html>

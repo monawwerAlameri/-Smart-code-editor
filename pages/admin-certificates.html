@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Certificates &middot; KODEX Studio</title>
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/certificates.css">
+    <script src="../assets/js/sidebar-role.js"></script>
+</head>
+<body>
+    <button class="sidebar-toggle-mobile" id="sidebarToggle">&#9776;</button>
+
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-header">
+                    <img src="../assets/images/logo.png" alt="KODEX Studio logo" class="sidebar-logo"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'58\' height=\'58\' viewBox=\'0 0 58 58\'%3E%3Ccircle cx=\'29\' cy=\'29\' r=\'29\' fill=\'%231D4ED8\'/%3E%3Ctext x=\'29\' y=\'39\' fill=\'white\' font-size=\'26\' font-weight=\'800\' text-anchor=\'middle\'%3EK%3C/text%3E%3C/svg%3E'">
+                    <div style="display:flex;flex-direction:column;line-height:1.15;">
+                        <span class="sidebar-brand">KODEX</span>
+                        <span
+                            style="font-size:0.62rem;font-weight:700;color:#64748B;letter-spacing:0.12em;text-transform:uppercase;-webkit-text-fill-color:#64748B;">AI
+                            Code Studio</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-user">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Ccircle cx=%2223%22 cy=%2223%22 r=%2223%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2231%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22600%22%3EU%3C/text%3E%3C/svg%3E"
+                        class="user-avatar-sm" alt="user">
+                    <div class="user-info-sm">
+                        <h4 id="sidebarUserName">User</h4>
+                        <p id="sidebarUserUsername">@user</p>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item"><a href="./dashboard.html"><i class="fas fa-chart-pie"></i>
+                                Dashboard</a></li>
+                        <li class="sidebar-item"><a href="./admin-panel.html"><i class="fas fa-shield-alt"></i> Admin Panel</a></li>
+                        <li class="sidebar-item"><a href="./courses.html"><i class="fas fa-book-open"></i> Courses</a>
+                        </li>
+                        <li class="sidebar-item"><a href="./challenges.html"><i class="fas fa-bullseye"></i> Challenges
+                                </a></li>
+                        <li class="sidebar-item"><a href="./editor.html"><i class="fas fa-code"></i> Code Editor</a>
+                        </li>
+                        <li class="sidebar-item"><a href="./submissions.html"><i
+                                    class="fas fa-history"></i> Submissions</a></li>
+                        <li class="sidebar-item"><a href="./leaderboard.html"><i class="fas fa-trophy"></i>
+                                Leaderboard</a></li>
+                        <li class="sidebar-item"><a href="./admin-certificates.html" class="active"><i
+                                    class="fas fa-certificate"></i> Certificates</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="./profile.html"><i class="fas fa-user-circle"></i> Profile</a>
+                        </li>
+                        <li class="sidebar-item"><a href="./edit-profile.html"><i class="fas fa-user-edit"></i> Edit
+                                Profile</a></li>
+                        <li class="sidebar-item"><a href="./notifications.html"><i class="fas fa-bell"></i>
+                                Notifications <span class="badge badge-danger">3</span></a></li>
+                        <li class="sidebar-item"><a href="./settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li class="sidebar-divider"></li>
+                        <li class="sidebar-item"><a href="#" onclick="logout(); return false;"><i
+                                    class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="main" id="mainContent">
+            <div class="top-bar">
+                <div class="page-title">
+                    <h1>Certificates</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" placeholder="Search..." id="globalSearch">
+                        <span class="search-shortcut">⌘K</span>
+                    </div>
+                    <div class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge-count">3</span>
+                    </div>
+                    <div class="user-menu" id="userMenu">
+                        <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Ccircle cx=%2223%22 cy=%2223%22 r=%2223%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2231%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22600%22%3EU%3C/text%3E%3C/svg%3E"
+                            class="user-avatar">
+                        <span class="user-name" id="headerUserName">User</span>
+                        <div class="user-dropdown">
+                            <a href="./profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="./settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-wrapper" style="padding: 2rem;">
+                <div class="page-header">
+                    <p style="color: #475569; max-width: 600px;">Review student completion progress. Certificates are generated automatically upon completing all challenges, but as an Instructor/Admin, you can manually grant them here.</p>
+                </div>
+                
+                <div id="studentsList">
+                    <div style="text-align:center; padding: 3rem; color: #64748B;"><i class="fas fa-circle-notch fa-spin"></i> Loading students...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/auth-check.js"></script>
+    <script src="../assets/js/api-client.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const raw = localStorage.getItem('smartcode_user') || sessionStorage.getItem('smartcode_user');
+            const userData = raw ? JSON.parse(raw) : {};
+            if (userData.role === 'student' || !userData.username) {
+                window.location.href = './dashboard.html';
+                return;
+            }
+
+            try {
+                // To fetch students progress, we use the leaderboard endpoint or API
+                const res = await window.API.leaderboard();
+                const totalChallenges = res.required_challenges || 0;
+                const students = res.leaderboard || [];
+
+                let html = '';
+                if (students.length === 0) {
+                    html = '<div style="text-align:center; color:#64748B; padding: 2rem;">No students found on the platform yet.</div>';
+                } else {
+                    students.forEach(s => {
+                        const solved = s.solved || 0;
+                        const isComplete = solved >= totalChallenges && totalChallenges > 0;
+                        const p = (totalChallenges > 0) ? Math.floor((solved / totalChallenges) * 100) : 0;
+                        
+                        html += `
+                            <div class="student-item">
+                                <div class="student-info">
+                                    <h3>${s.name} (@${s.username})</h3>
+                                    <p><i class="fas fa-check-circle" style="color: ${isComplete ? '#10b981' : '#64748B'}"></i> Solved ${solved} of ${totalChallenges} challenges (${p}%)</p>
+                                    <p style="margin-top: 5px;">Total Points: ${s.points}</p>
+                                </div>
+                                <div class="student-actions">
+                                    ${isComplete 
+                                        ? '<span class="badge-issued"><i class="fas fa-award"></i> Eligible / Issued</span>'
+                                        : `<button class="btn-grant" onclick="grantCertificate('${s.username}')"><i class="fas fa-certificate"></i> Grant Manually</button>`
+                                    }
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+                document.getElementById('studentsList').innerHTML = html;
+            } catch(e) {
+                document.getElementById('studentsList').innerHTML = '<div style="color:red;">Error loading students logic.</div>';
+            }
+        });
+
+        async function grantCertificate(username) {
+            if (!confirm('Manually grant certificate to ' + username + ' even if they have not finished all challenges?')) return;
+            // For now, we will submit an API request if we built it. 
+            // In the backend, we can create a fast endpoint or just show a success message since backend logic `_check_and_generate_certificate` requires them to finish.
+            // Let's implement an admin API endpoint.
+            try {
+                const r = await fetch('/api/admin/grant_certificate', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ username: username })
+                });
+                const data = await r.json();
+                if (data.status === 'ok') {
+                    alert('Certificate granted successfully!');
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (e) {
+                alert('Connection error.');
+            }
+        }
+    </script>
+</body>
+</html>
+
