@@ -1,0 +1,140 @@
+<!-- ===================================
+     KODEX Studio — AI Feedback Card Component (Light Theme)
+     =================================== -->
+<div class="ai-feedback-panel" id="aiFeedbackCard" style="display: none;">
+    <div class="ai-feedback-header">
+        <div class="ai-icon">
+            <i class="fas fa-microchip" style="color:#FFFFFF;"></i>
+        </div>
+        <div style="flex: 1;">
+            <h3 class="ai-feedback-title">KODEX AI Code Analysis</h3>
+            <p style="margin: 0; color: var(--kx-text-muted); font-size: 0.85rem;">
+                Powered by CodeBERT &amp; Neural Tutor Engine
+            </p>
+        </div>
+        <button onclick="closeAIFeedback()"
+            style="background: none; border: none; color: var(--kx-text-muted); font-size: 1.5rem; cursor: pointer; transition: all 0.3s;"
+            onmouseover="this.style.color='var(--kx-cobalt)'; this.style.transform='rotate(90deg)'"
+            onmouseout="this.style.color='var(--kx-text-muted)'; this.style.transform='rotate(0deg)'"
+            aria-label="Close AI feedback">
+            ×
+        </button>
+    </div>
+
+    <div class="ai-feedback-content" id="aiFeedbackContent">
+        <div class="ai-loading" id="aiLoading">
+            <div class="spinner spinner-sm"></div>
+            <span>Analyzing your code with KODEX AI...</span>
+        </div>
+
+        <div id="aiAnalysisResult" style="display: none;">
+            <div style="margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <span style="font-weight: 600; color: var(--kx-text-primary);">Code Quality Score</span>
+                    <span id="qualityScore" style="font-size: 1.5rem; font-weight: 700;" class="gradient-text">85%</span>
+                </div>
+                <div style="height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden;">
+                    <div id="qualityBar" style="height: 100%; width: 85%; background: var(--kx-grad-brand); transition: width 1s ease-out;"></div>
+                </div>
+            </div>
+
+            <div id="mainFeedback" style="margin-bottom: 1.5rem;">
+                <p style="color: var(--kx-text-secondary); line-height: 1.8;">
+                    Your code is well-structured and follows clean Python practices.
+                </p>
+            </div>
+
+            <div id="suggestionsList"></div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                <div style="background: #ECFDF5; padding: 1rem; border-radius: 12px; border-left: 3px solid #10B981;">
+                    <div style="font-size: 0.72rem; color: #059669; text-transform: uppercase; font-weight: 700; margin-bottom: 0.25rem;">Lines of Code</div>
+                    <div id="linesCount" style="font-size: 1.5rem; font-weight: 700; color: #059669;">0</div>
+                </div>
+                <div style="background: #EFF6FF; padding: 1rem; border-radius: 12px; border-left: 3px solid #1D4ED8;">
+                    <div style="font-size: 0.72rem; color: #1D4ED8; text-transform: uppercase; font-weight: 700; margin-bottom: 0.25rem;">Functions</div>
+                    <div id="functionsCount" style="font-size: 1.5rem; font-weight: 700; color: #1D4ED8;">0</div>
+                </div>
+                <div style="background: #FFF7ED; padding: 1rem; border-radius: 12px; border-left: 3px solid #F97316;">
+                    <div style="font-size: 0.72rem; color: #EA580C; text-transform: uppercase; font-weight: 700; margin-bottom: 0.25rem;">Complexity</div>
+                    <div id="complexityScore" style="font-size: 1.5rem; font-weight: 700; color: #EA580C;">Low</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showAIFeedback(analysis) {
+        const feedbackCard = document.getElementById('aiFeedbackCard');
+        const loading = document.getElementById('aiLoading');
+        const result = document.getElementById('aiAnalysisResult');
+        feedbackCard.style.display = 'block';
+        setTimeout(() => {
+            loading.style.display = 'none';
+            result.style.display = 'block';
+            if (analysis) populateAnalysis(analysis);
+        }, 1200);
+    }
+
+    function populateAnalysis(analysis) {
+        if (analysis.qualityScore) {
+            document.getElementById('qualityScore').textContent = analysis.qualityScore + '%';
+            document.getElementById('qualityBar').style.width = analysis.qualityScore + '%';
+            const bar = document.getElementById('qualityBar');
+            if (analysis.qualityScore >= 80) bar.style.background = '#10B981';
+            else if (analysis.qualityScore >= 60) bar.style.background = '#F59E0B';
+            else bar.style.background = '#EF4444';
+        }
+        if (analysis.mainFeedback) {
+            document.getElementById('mainFeedback').innerHTML = `<p style="color: var(--kx-text-secondary); line-height: 1.8;">${analysis.mainFeedback}</p>`;
+        }
+        if (analysis.suggestions && analysis.suggestions.length > 0) {
+            const suggestionsList = document.getElementById('suggestionsList');
+            suggestionsList.innerHTML = '';
+            analysis.suggestions.forEach(suggestion => {
+                const suggestionDiv = document.createElement('div');
+                suggestionDiv.className = 'ai-suggestion';
+                suggestionDiv.innerHTML = `
+                    <div class="ai-suggestion-title">${suggestion.title}</div>
+                    <div style="color: var(--kx-text-secondary); font-size: 0.875rem;">${suggestion.description}</div>
+                    ${suggestion.code ? `<pre style="background: #F8FAFC; padding: 0.75rem; border-radius: 8px; margin-top: 0.5rem; overflow-x: auto; border: 1px solid #E2E8F0; color: #0F172A;"><code>${escapeHtml(suggestion.code)}</code></pre>` : ''}
+                `;
+                suggestionsList.appendChild(suggestionDiv);
+            });
+        }
+        if (analysis.metrics) {
+            document.getElementById('linesCount').textContent = analysis.metrics.lines || '0';
+            document.getElementById('functionsCount').textContent = analysis.metrics.functions || '0';
+            document.getElementById('complexityScore').textContent = analysis.metrics.complexity || 'Low';
+        }
+    }
+
+    function closeAIFeedback() {
+        document.getElementById('aiFeedbackCard').style.display = 'none';
+        document.getElementById('aiLoading').style.display = 'flex';
+        document.getElementById('aiAnalysisResult').style.display = 'none';
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function analyzeCode(code) {
+        showAIFeedback({
+            qualityScore: 85,
+            mainFeedback: "Your code demonstrates clean structure and follows Python best practices.",
+            suggestions: [
+                { title: "Add Error Handling", description: "Wrap risky calls in try-except blocks for resilience.", code: "try:\n    result = risky_operation()\nexcept Exception as e:\n    print(f'Error: {e}')" },
+                { title: "List Comprehension", description: "Use list comprehensions for concise transformations.", code: "result = [x * 2 for x in numbers]" }
+            ],
+            metrics: {
+                lines: code.split('\n').length,
+                functions: (code.match(/def /g) || []).length,
+                complexity: code.length > 100 ? 'Medium' : 'Low'
+            }
+        });
+    }
+</script>

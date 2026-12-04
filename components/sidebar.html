@@ -1,0 +1,68 @@
+<!-- Standardized KODEX Studio Sidebar -->
+<div class="sidebar-content">
+    <div class="sidebar-header">
+        <img src="../assets/images/logo.png" alt="KODEX logo" class="sidebar-logo">
+        <div style="display:flex;flex-direction:column;line-height:1.15;">
+            <span class="sidebar-brand">KODEX</span>
+            <span class="sidebar-brand-sub">AI Code Studio</span>
+        </div>
+    </div>
+
+    <div class="sidebar-user">
+        <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2246%22 height=%2246%22 viewBox=%220 0 46 46%22%3E%3Crect width=%2246%22 height=%2246%22 rx=%2212%22 fill=%22%231D4ED8%22/%3E%3Ctext x=%2223%22 y=%2230%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22 font-family=%22Inter%22 font-weight=%22700%22%3EU%3C/text%3E%3C/svg%3E"
+             class="user-avatar-sm" alt="user">
+        <div class="user-info-sm">
+            <h4 id="sidebarName">User</h4>
+            <p id="sidebarUsername">@user</p>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="./dashboard.html" id="nav-dashboard"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            <li class="sidebar-item"><a href="./courses.html" id="nav-courses"><i class="fas fa-book-open"></i> Courses</a></li>
+            <li class="sidebar-item"><a href="./challenges.html" id="nav-challenges"><i class="fas fa-bullseye"></i> Challenges</a></li>
+            <li class="sidebar-item"><a href="./editor.html" id="nav-editor"><i class="fas fa-code"></i> Code Editor</a></li>
+            <li class="sidebar-item"><a href="./submissions.html" id="nav-submissions"><i class="fas fa-history"></i> Submissions</a></li>
+            <li class="sidebar-item"><a href="./leaderboard.html" id="nav-leaderboard"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+            <li class="sidebar-divider"></li>
+            <li class="sidebar-item"><a href="./profile.html" id="nav-profile"><i class="fas fa-user-circle"></i> Profile</a></li>
+            <li class="sidebar-item"><a href="./edit-profile.html" id="nav-edit-profile"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
+            <li class="sidebar-item"><a href="./notifications.html" id="nav-notifications"><i class="fas fa-bell"></i> Notifications <span class="badge badge-danger">3</span></a></li>
+            <li class="sidebar-item"><a href="./settings.html" id="nav-settings"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+    </nav>
+</div>
+
+<script>
+    (function() {
+        const currentPath = window.location.pathname;
+        const navItems = {
+            'dashboard.html': 'nav-dashboard',
+            'courses.html': 'nav-courses',
+            'course-detail.html': 'nav-courses',
+            'challenges.html': 'nav-challenges',
+            'editor.html': 'nav-editor',
+            'submissions.html': 'nav-submissions',
+            'leaderboard.html': 'nav-leaderboard',
+            'profile.html': 'nav-profile',
+            'edit-profile.html': 'nav-edit-profile',
+            'notifications.html': 'nav-notifications',
+            'settings.html': 'nav-settings'
+        };
+        for (const [page, id] of Object.entries(navItems)) {
+            if (currentPath.includes(page)) {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('active');
+            }
+        }
+        const savedUser = localStorage.getItem('smartcode_user');
+        if (savedUser) {
+            try {
+                const user = JSON.parse(savedUser);
+                if (document.getElementById('sidebarName')) document.getElementById('sidebarName').textContent = user.fullName || user.name;
+                if (document.getElementById('sidebarUsername')) document.getElementById('sidebarUsername').textContent = '@' + (user.username || 'user');
+            } catch(e) {}
+        }
+    })();
+</script>

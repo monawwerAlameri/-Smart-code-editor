@@ -1,0 +1,120 @@
+<!-- ===================================
+     KODEX Studio — Public Header/Navbar Component
+     =================================== -->
+<nav class="navbar">
+    <div class="container">
+        <div class="navbar-container">
+            <a href="../index.html" class="navbar-brand">
+                <img src="../assets/images/logo.png" alt="KODEX Logo" class="navbar-logo">
+                <span class="navbar-brand-text">KODEX</span>
+            </a>
+
+            <div class="navbar-menu" id="navbarMenu">
+                <a href="../index.html" class="navbar-link">Home</a>
+                <a href="../index.html#features" class="navbar-link">Features</a>
+                <a href="./about.html" class="navbar-link">About</a>
+                <a href="./contact.html" class="navbar-link">Contact</a>
+            </div>
+
+            <div class="navbar-actions">
+                <a href="./login.html" class="btn btn-outline btn-sm">Login</a>
+                <a href="./register.html" class="btn btn-primary btn-sm">Sign Up</a>
+            </div>
+
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .navbar {
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid #E2E8F0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 0.85rem 0;
+    }
+    .navbar-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+    }
+    .navbar-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+    .navbar-menu {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+        flex: 1;
+        justify-content: center;
+    }
+    .navbar-link {
+        color: #475569;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.25s;
+        position: relative;
+        padding: 0.45rem 0;
+    }
+    .navbar-link:hover,
+    .navbar-link.active {
+        color: #1D4ED8;
+    }
+    .navbar-link.active::after {
+        content: '';
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 2px;
+        background: linear-gradient(135deg, #1D4ED8, #0EA5E9);
+    }
+    .navbar-actions { display: flex; gap: 0.8rem; align-items: center; }
+    .navbar-toggle {
+        display: none; flex-direction: column; gap: 4px;
+        background: none; border: none; cursor: pointer; padding: 0.5rem;
+    }
+    .navbar-toggle span {
+        width: 24px; height: 2.5px; background: #0F172A; border-radius: 3px; transition: all 0.3s;
+    }
+    @media (max-width: 768px) {
+        .navbar-menu, .navbar-actions { display: none; }
+        .navbar-toggle { display: flex; }
+        .navbar-menu.active, .navbar-actions.active {
+            display: flex; flex-direction: column; position: absolute;
+            top: 100%; left: 0; right: 0; background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0; padding: 1rem;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.getElementById('navbarToggle');
+        const menu = document.getElementById('navbarMenu');
+        const actions = document.querySelector('.navbar-actions');
+        if (toggle && menu) {
+            toggle.addEventListener('click', () => {
+                menu.classList.toggle('active');
+                if (actions) actions.classList.toggle('active');
+            });
+        }
+        const currentPath = window.location.pathname;
+        document.querySelectorAll('.navbar-link').forEach(link => {
+            const linkHref = link.getAttribute('href');
+            if (linkHref === currentPath || currentPath.endsWith(linkHref)) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>

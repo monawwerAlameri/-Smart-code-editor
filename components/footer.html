@@ -1,0 +1,85 @@
+<!-- KODEX Studio — Footer Component (Light Porcelain Theme) -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>KODEX Studio</h4>
+                <p style="color: var(--kx-text-secondary); line-height: 1.8;">
+                    An intelligent coding studio combining real-time sandbox execution with AI-powered analysis.
+                    Write cleaner code, solve challenges, and accelerate your programming mastery.
+                </p>
+                <div style="display: flex; gap: 0.75rem; margin-top: 1.2rem;">
+                    <a href="#" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact</a></li>
+                    <li><a href="../pages/login.html">Login</a></li>
+                    <li><a href="../pages/register.html">Register</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Learning Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="../pages/help.html">Documentation</a></li>
+                    <li><a href="../pages/courses.html">Interactive Courses</a></li>
+                    <li><a href="../pages/challenges.html">Coding Challenges</a></li>
+                    <li><a href="../pages/editor.html">Code Studio</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="../pages/help.html">Help Center</a></li>
+                    <li><a href="../pages/help.html">FAQ</a></li>
+                    <li><a href="../pages/contact.html">Contact Support</a></li>
+                    <li><a href="mailto:support@kodex.studio">support@kodex.studio</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+                <p style="margin: 0;">&copy; 2026 KODEX Studio. All rights reserved. Powered by AI &amp; Machine Learning.</p>
+                <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                    <a href="#" style="color: var(--kx-text-muted); font-size: 0.875rem;">Privacy Policy</a>
+                    <a href="#" style="color: var(--kx-text-muted); font-size: 0.875rem;">Terms of Service</a>
+                    <a href="#" style="color: var(--kx-text-muted); font-size: 0.875rem;">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<button id="backToTop"
+    style="position: fixed; bottom: 28px; right: 28px; width: 46px; height: 46px; background: var(--kx-grad-brand); border: none; border-radius: 14px; color: #FFFFFF; font-weight: 800; font-size: 1.2rem; cursor: pointer; box-shadow: 0 10px 24px rgba(29,78,216,0.35); opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 1000;"
+    aria-label="Back to top">
+    ↑
+</button>
+
+<script>
+    const backToTopButton = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (!backToTopButton) return;
+        if (window.pageYOffset > 300) {
+            backToTopButton.style.opacity = '1';
+            backToTopButton.style.visibility = 'visible';
+        } else {
+            backToTopButton.style.opacity = '0';
+            backToTopButton.style.visibility = 'hidden';
+        }
+    });
+    if (backToTopButton) {
+        backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+</script>
