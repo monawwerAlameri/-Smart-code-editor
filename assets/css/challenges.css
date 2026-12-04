@@ -1,0 +1,71 @@
+/* ============================================================================
+   KODEX Studio — Challenges Page Styles (Light Porcelain & Cobalt)
+   ============================================================================ */
+
+@import url('./kodex-theme.css');
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.35rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 1.45rem 1.35rem;
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    color: var(--kx-text-primary);
+    box-shadow: var(--kx-shadow-md);
+    transition: var(--kx-transition);
+    border: 1px solid var(--kx-border);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 4px;
+    background: var(--kx-grad-brand);
+}
+.stat-card:nth-child(1)::before { background: linear-gradient(180deg, #059669, #10B981); }
+.stat-card:nth-child(2)::before { background: linear-gradient(180deg, #F97316, #F59E0B); }
+.stat-card:nth-child(3)::before { background: linear-gradient(180deg, #1D4ED8, #0EA5E9); }
+.stat-card:nth-child(4)::before { background: linear-gradient(180deg, #0284C7, #38BDF8); }
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--kx-shadow-lg);
+    border-color: #BFDBFE;
+}
+
+.stat-icon {
+    font-size: 1.6rem;
+    width: 54px; height: 54px;
+    border-radius: 15px;
+    display: flex; align-items: center; justify-content: center;
+    color: #FFFFFF;
+    flex-shrink: 0;
+}
+.stat-card:nth-child(1) .stat-icon { background: linear-gradient(135deg, #059669, #10B981); }
+.stat-card:nth-child(2) .stat-icon { background: linear-gradient(135deg, #EA580C, #F59E0B); }
+.stat-card:nth-child(3) .stat-icon { background: linear-gradient(135deg, #1D4ED8, #0EA5E9); }
+.stat-card:nth-child(4) .stat-icon { background: linear-gradient(135deg, #0284C7, #38BDF8); }
+
+.stat-content p {
+    font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--kx-text-muted); margin-bottom: 0.2rem;
+}
+
+.stat-content h3 {
+    font-family: var(--kx-font-display);
+    font-size: 1.85rem; font-weight: 800; color: var(--kx-text-primary); line-height: 1.15; margin: 0;
+}
+
+@media (max-width: 992px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 576px) { .stats-grid { grid-template-columns: 1fr; } }

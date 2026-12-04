@@ -1,0 +1,226 @@
+/* ============================================================================
+   KODEX Studio — Code Editor Layout & Panels (Bright Light Studio)
+   ============================================================================ */
+
+.code-editor-wrapper {
+    background: #FFFFFF;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--kx-shadow-lg);
+    border: 1px solid var(--kx-border);
+}
+
+.code-editor-header {
+    background: var(--kx-grad-banner);
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.code-editor-title {
+    color: #FFFFFF !important;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin: 0;
+    background: none !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.code-editor-actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.editor-btn {
+    padding: 0.55rem 1.05rem;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--kx-transition);
+    font-size: 0.86rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.editor-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-1px);
+}
+
+.editor-btn-primary {
+    background: #FFFFFF;
+    color: var(--kx-cobalt);
+    border-color: #FFFFFF;
+    font-weight: 700;
+}
+
+.editor-btn-primary:hover {
+    background: #EFF6FF;
+    color: var(--kx-cobalt-deep);
+}
+
+/* ── Editor Toolbar ───────────────────────────────────────────────────────── */
+.editor-toolbar {
+    background: #F8FAFC;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-bottom: 1px solid var(--kx-border);
+}
+
+.editor-language-selector {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.editor-language-selector label {
+    color: var(--kx-text-primary);
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.editor-language-selector select {
+    padding: 0.45rem 0.9rem;
+    background: #FFFFFF;
+    border: 1.5px solid var(--kx-border-strong);
+    border-radius: 10px;
+    color: var(--kx-text-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.editor-language-selector select:focus {
+    outline: none;
+    border-color: var(--kx-cobalt);
+}
+
+.editor-settings { display: flex; gap: 1rem; }
+
+.editor-setting-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--kx-text-secondary);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ── Code Editor Split Area ───────────────────────────────────────────────── */
+.code-editor-container {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 0;
+    min-height: 460px;
+    background: #FFFFFF;
+}
+
+.code-editor-panel {
+    background: #FFFFFF;
+    position: relative;
+    border-right: 1px solid var(--kx-border);
+}
+
+.code-editor-panel-header {
+    background: #F8FAFC;
+    padding: 0.65rem 1.15rem;
+    border-bottom: 1px solid var(--kx-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.code-editor-panel-title {
+    color: var(--kx-text-primary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0;
+}
+
+.panel-actions { display: flex; gap: 0.45rem; }
+
+.panel-action-btn {
+    background: #FFFFFF;
+    border: 1px solid var(--kx-border);
+    border-radius: 8px;
+    color: var(--kx-text-secondary);
+    cursor: pointer;
+    padding: 0.25rem 0.55rem;
+    transition: var(--kx-transition);
+    font-size: 0.82rem;
+}
+
+.panel-action-btn:hover {
+    color: var(--kx-cobalt);
+    border-color: var(--kx-cobalt);
+}
+
+#stdInput {
+    background: #FFFFFF !important;
+    color: var(--kx-text-primary) !important;
+}
+
+/* ── Output Panel (Crisp Light Terminal) ──────────────────────────────────── */
+#output {
+    width: 100%;
+    height: 100%;
+    min-height: 270px;
+    padding: 1.15rem;
+    background: #FAFBFD;
+    color: #0F172A;
+    font-family: var(--kx-font-mono);
+    font-size: 13.5px;
+    line-height: 1.65;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.output-empty   { color: var(--kx-text-muted); font-style: italic; }
+.output-error   { color: #DC2626; }
+.output-success { color: #059669; }
+.output-info    { color: #0284C7; }
+.output-warning { color: #D97706; }
+
+/* ── Status Bar ───────────────────────────────────────────────────────────── */
+.editor-status-bar {
+    background: #F8FAFC;
+    padding: 0.65rem 1.35rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--kx-text-secondary);
+    border-top: 1px solid var(--kx-border);
+}
+
+.status-item { display: flex; align-items: center; gap: 0.45rem; }
+
+.status-indicator {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #10B981;
+}
+.status-indicator.error   { background: #EF4444; }
+.status-indicator.warning { background: #F59E0B; }
+
+@media (max-width: 1024px) {
+    .code-editor-container { grid-template-columns: 1fr; }
+    .code-editor-panel { border-right: none; border-bottom: 1px solid var(--kx-border); }
+}

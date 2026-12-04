@@ -1,0 +1,153 @@
+/* ============================================================================
+   KODEX Studio — Leaderboard Styles (Light Porcelain & Cobalt)
+   ============================================================================ */
+
+@import url('./kodex-theme.css');
+
+.podium-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.25rem;
+}
+
+.podium-card {
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 1.8rem 1.2rem;
+    text-align: center;
+    border: 1px solid var(--kx-border);
+    box-shadow: var(--kx-shadow-md);
+    transition: var(--kx-transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.podium-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--kx-shadow-lg);
+}
+
+.podium-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+}
+
+.podium-card:nth-child(1)::before { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+.podium-card:nth-child(2)::before { background: linear-gradient(90deg, #94A3B8, #CBD5E1); }
+.podium-card:nth-child(3)::before { background: linear-gradient(90deg, #EA580C, #FB923C); }
+
+.podium-emoji { font-size: 3.2rem; margin-bottom: 0.5rem; }
+.podium-card h3 { font-size: 1.35rem; font-weight: 700; color: var(--kx-text-primary); margin-bottom: 0.25rem; }
+.podium-name { font-size: 1.15rem; font-weight: 700; color: var(--kx-cobalt); margin-bottom: 0.5rem; }
+
+.podium-stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: var(--kx-text-secondary);
+}
+.podium-stats span { display: flex; align-items: center; gap: 0.3rem; }
+.podium-stats i { color: var(--kx-cobalt); }
+
+.filter-section {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 1.35rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--kx-border);
+    box-shadow: var(--kx-shadow-sm);
+}
+
+.filter-grid { display: flex; gap: 1rem; flex-wrap: wrap; }
+.filter-item { flex: 1; min-width: 200px; }
+
+.leaderboard-table-wrapper {
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 1.65rem;
+    border: 1px solid var(--kx-border);
+    box-shadow: var(--kx-shadow-md);
+}
+
+.desktop-table { width: 100%; border-collapse: collapse; }
+.desktop-table th {
+    text-align: left;
+    padding: 0.95rem 1rem;
+    color: var(--kx-text-muted);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--kx-border);
+}
+.desktop-table td {
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid var(--kx-border);
+    color: var(--kx-text-primary);
+}
+.desktop-table tr:last-child td { border-bottom: none; }
+.desktop-table tr:hover td { background: #F8FAFC; }
+
+.rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; height: 36px;
+    background: var(--kx-grad-brand);
+    color: #FFFFFF;
+    border-radius: 11px;
+    font-weight: 700;
+}
+
+.user-cell { display: flex; align-items: center; gap: 0.9rem; }
+.user-avatar-table {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: var(--kx-grad-brand);
+    display: flex; align-items: center; justify-content: center;
+    color: #FFFFFF; font-weight: 700; font-size: 1rem;
+}
+
+.user-info-table h4 { font-size: 0.96rem; font-weight: 700; color: var(--kx-text-primary); margin-bottom: 0.15rem; }
+.user-info-table p  { font-size: 0.8rem; color: var(--kx-text-muted); margin: 0; }
+
+.current-user-row { background: #EFF6FF; }
+.current-user-row td:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+.current-user-row td:last-child  { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+
+.level-badge {
+    display: inline-block; padding: 0.28rem 0.85rem; border-radius: 99px;
+    font-size: 0.78rem; font-weight: 700; background: #EFF6FF; color: var(--kx-cobalt);
+}
+.points { font-weight: 700; color: var(--kx-emerald); }
+
+.mobile-cards { display: none; }
+.mobile-rank-card {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 1.35rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--kx-border);
+    box-shadow: var(--kx-shadow-sm);
+}
+.mobile-rank-card.current-user { background: #EFF6FF; border: 2px solid var(--kx-cobalt); }
+.mobile-rank-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--kx-border); }
+.mobile-rank { display: flex; align-items: center; gap: 0.5rem; }
+.mobile-rank-number { width: 38px; height: 38px; background: var(--kx-grad-brand); color: #fff; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.mobile-user-info { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.9rem; }
+.mobile-avatar { width: 46px; height: 46px; border-radius: 14px; background: var(--kx-grad-brand); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; }
+.mobile-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; text-align: center; }
+.mobile-stat-item { padding: 0.5rem; background: #F8FAFC; border-radius: 12px; }
+
+@media (max-width: 992px) {
+    .podium-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+}
+@media (max-width: 768px) {
+    .podium-grid, .filter-grid { grid-template-columns: 1fr; flex-direction: column; }
+    .desktop-table { display: none; }
+    .mobile-cards { display: block; }
+}

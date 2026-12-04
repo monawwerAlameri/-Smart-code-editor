@@ -1,0 +1,115 @@
+/* ============================================================================
+   KODEX Studio — Notifications Page Styles (Light Porcelain & Cobalt)
+   ============================================================================ */
+
+@import url('./kodex-theme.css');
+
+.notifications-header {
+    background: #FFFFFF;
+    padding: 1.85rem 2rem;
+    border-radius: 22px;
+    margin-bottom: 1.75rem;
+    border: 1px solid var(--kx-border);
+    box-shadow: var(--kx-shadow-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.notifications-info { display: flex; align-items: center; gap: 1.25rem; }
+
+.notifications-icon-box {
+    width: 62px; height: 62px; border-radius: 18px;
+    background: var(--kx-grad-brand);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.7rem; color: #FFFFFF;
+    box-shadow: 0 10px 22px -6px rgba(29, 78, 216, 0.35);
+}
+
+.notifications-text h2 { color: var(--kx-text-primary); font-size: 1.55rem; font-weight: 800; margin-bottom: 0.25rem; }
+.notifications-text p  { color: var(--kx-text-secondary); font-size: 0.94rem; margin: 0; }
+.notifications-actions { display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; }
+
+.filter-tabs { display: flex; gap: 0.7rem; margin-bottom: 1.75rem; flex-wrap: wrap; }
+
+.filter-tab {
+    padding: 0.62rem 1.35rem;
+    border-radius: 99px;
+    background: #FFFFFF;
+    border: 1px solid var(--kx-border);
+    color: var(--kx-text-secondary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--kx-transition);
+    font-size: 0.9rem;
+    display: flex; align-items: center; gap: 0.45rem;
+}
+.filter-tab:hover { border-color: var(--kx-cobalt); color: var(--kx-cobalt); }
+.filter-tab.active {
+    background: var(--kx-grad-brand);
+    color: #FFFFFF;
+    border-color: transparent;
+    box-shadow: 0 8px 18px -6px rgba(29, 78, 216, 0.45);
+}
+
+.notification-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 1px solid var(--kx-border);
+    box-shadow: var(--kx-shadow-sm);
+    margin-bottom: 1rem;
+    transition: var(--kx-transition);
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    cursor: pointer;
+    position: relative;
+}
+.notification-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--kx-shadow-md);
+    border-color: #BFDBFE;
+}
+.notification-card.unread {
+    background: #F8FAFF;
+    border-color: #93C5FD;
+}
+.notification-card.unread::before {
+    content: ''; position: absolute; left: 0; top: 20%; bottom: 20%; width: 5px;
+    background: var(--kx-cobalt); border-radius: 0 6px 6px 0;
+}
+
+.notification-icon {
+    width: 52px; height: 52px; border-radius: 15px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0; color: #FFFFFF;
+}
+.notification-icon.success     { background: linear-gradient(135deg, #059669, #10B981); }
+.notification-icon.achievement { background: linear-gradient(135deg, #EA580C, #F59E0B); }
+.notification-icon.rank        { background: linear-gradient(135deg, #1D4ED8, #0EA5E9); }
+.notification-icon.course      { background: linear-gradient(135deg, #0284C7, #38BDF8); }
+.notification-icon.challenge   { background: linear-gradient(135deg, #EF4444, #F97316); }
+.notification-icon.info        { background: linear-gradient(135deg, #0EA5E9, #06B6D4); }
+
+.notification-content { flex: 1; }
+.notification-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.45rem; gap: 1rem; }
+.notification-title { color: var(--kx-text-primary); font-size: 1.05rem; font-weight: 700; }
+.notification-time  { color: var(--kx-text-muted); font-size: 0.82rem; white-space: nowrap; }
+.notification-message { color: var(--kx-text-secondary); margin-bottom: 0.7rem; line-height: 1.6; font-size: 0.93rem; }
+.notification-footer { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; }
+.notification-tag { padding: 0.25rem 0.85rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; background: #EFF6FF; color: var(--kx-cobalt); }
+
+.empty-state {
+    text-align: center; padding: 4rem 2rem; background: #FFFFFF;
+    border-radius: 22px; border: 2px dashed var(--kx-border-strong);
+}
+.empty-state-icon { font-size: 4rem; margin-bottom: 1rem; color: var(--kx-cobalt); opacity: 0.6; }
+
+@media (max-width: 768px) {
+    .notification-card { flex-direction: column; }
+    .notifications-header { flex-direction: column; text-align: center; }
+    .notifications-info { flex-direction: column; }
+}

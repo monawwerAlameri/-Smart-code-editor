@@ -1,0 +1,127 @@
+/* ============================================================================
+   KODEX Studio — Certificates & Print Styles (Light Porcelain & Cobalt-Gold)
+   ============================================================================ */
+
+@import url('./kodex-theme.css');
+
+.student-item {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 1.5rem 1.85rem;
+    border: 1px solid var(--kx-border);
+    box-shadow: var(--kx-shadow-md);
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    transition: var(--kx-transition);
+}
+.student-item:hover { transform: translateY(-3px); box-shadow: var(--kx-shadow-lg); border-color: #BFDBFE; }
+
+.student-info h3 { margin: 0 0 0.45rem; font-size: 1.15rem; font-weight: 700; color: var(--kx-cobalt); }
+.student-info p  { margin: 0; color: var(--kx-text-secondary); font-size: 0.9rem; }
+
+.btn-grant {
+    padding: 0.65rem 1.45rem; border-radius: 12px;
+    background: var(--kx-grad-brand); color: #FFFFFF; border: none;
+    font-weight: 700; cursor: pointer; transition: var(--kx-transition);
+    box-shadow: 0 8px 20px -6px rgba(29, 78, 216, 0.45);
+}
+.btn-grant:hover { transform: translateY(-2px); }
+
+.badge-issued {
+    color: #059669; font-weight: 700; border: 1.5px solid #10B981;
+    padding: 0.4rem 0.95rem; border-radius: 99px; font-size: 0.85rem; background: #ECFDF5;
+}
+
+.cert-card {
+    background: #FFFFFF;
+    border: 1.5px solid #FCD34D;
+    border-radius: 22px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    max-width: 820px;
+    margin: 1.5rem auto;
+    box-shadow: 0 14px 36px rgba(245, 158, 11, 0.14);
+    transition: var(--kx-transition);
+}
+.cert-card:hover { transform: translateY(-3px); }
+.cert-icon { font-size: 4.5rem; color: #F59E0B; }
+.cert-info { flex: 1; }
+.cert-info h3 { margin: 0 0 0.45rem; color: var(--kx-text-primary); font-size: 1.45rem; font-weight: 800; }
+.cert-info p  { margin: 0; color: var(--kx-text-secondary); }
+.cert-actions { display: flex; flex-direction: column; gap: 0.85rem; }
+
+.btn-gold {
+    background: linear-gradient(135deg, #F59E0B, #F97316);
+    color: #FFFFFF; border: none; padding: 0.8rem 1.5rem; border-radius: 12px;
+    font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+}
+.btn-outline-gold {
+    background: #FFFBEB; color: #D97706; border: 1.5px solid #F59E0B;
+    padding: 0.8rem 1.5rem; border-radius: 12px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+}
+
+.cert-modal {
+    display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(6px); z-index: 9999; align-items: center; justify-content: center;
+    flex-direction: column; overflow: auto; padding: 2rem;
+}
+.cert-modal.active { display: flex; }
+.close-modal { position: absolute; top: 20px; right: 28px; color: #fff; font-size: 2rem; cursor: pointer; background: transparent; border: none; }
+
+.certificate-container {
+    width: 1056px; height: 780px; background: #FFFFFF; color: #0F172A;
+    position: relative; padding: 30px; border: 4px solid #D4AF37; text-align: center;
+    box-sizing: border-box; transform: scale(0.75); transform-origin: center top;
+}
+.cert-inner {
+    border: 1.5px solid #1D4ED8; height: 100%; padding: 48px; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative;
+}
+.corner { position: absolute; width: 90px; height: 90px; border: 3px solid #D4AF37; }
+.corner-tl { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+.corner-tr { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+.corner-bl { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+.corner-br { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+.header { font-family: 'Cinzel', serif; color: #1E3A8A; font-size: 3.3rem; letter-spacing: 3px; margin: 0 0 1rem; text-transform: uppercase; }
+.sub-header { font-family: 'Cinzel', serif; font-size: 1.15rem; letter-spacing: 5px; color: #1D4ED8; text-transform: uppercase; margin-bottom: 1.75rem; font-weight: 700; }
+.presented-to { font-size: 1.05rem; color: #475569; margin: 1.5rem 0 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
+.recipient-name { font-family: 'Great Vibes', cursive; font-size: 4.3rem; color: #0F172A; margin: 0; padding: 0 3rem; border-bottom: 2px solid #D4AF37; min-width: 480px; display: inline-block; line-height: 1.45; }
+.reason { font-size: 1.05rem; color: #334155; max-width: 700px; margin: 1.75rem auto; line-height: 1.8; }
+.footer { display: flex; justify-content: space-between; width: 80%; margin-top: 3.5rem; }
+.signature-block { display: flex; flex-direction: column; align-items: center; }
+.signature-line { width: 240px; border-bottom: 1px solid #475569; margin-bottom: 8px; }
+.signature-title { font-size: 0.88rem; color: #64748B; text-transform: uppercase; letter-spacing: 1px; }
+.seal {
+    position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%);
+    width: 116px; height: 116px; background: linear-gradient(135deg, #1D4ED8, #0EA5E9);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 24px rgba(29, 78, 216, 0.28); border: 4px solid #fff;
+}
+.seal-inner {
+    width: 96px; height: 96px; border-radius: 50%; border: 1px dashed #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff; font-family: 'Cinzel', serif; font-size: 0.76rem; text-align: center; line-height: 1.25;
+}
+
+@media (max-width: 768px) {
+    .student-item, .cert-card { flex-direction: column; align-items: flex-start; }
+}
+
+@media print {
+    @page { size: A4 landscape; margin: 0; }
+    html, body { width: 297mm; height: 210mm; margin: 0; padding: 0; overflow: hidden; }
+    body * { visibility: hidden !important; }
+    #printableCert, #printableCert * { visibility: visible !important; }
+    #printableCert {
+        position: fixed !important; top: 0 !important; left: 0 !important;
+        width: 297mm !important; height: 210mm !important; transform: none !important;
+        background: #fff !important; margin: 0 !important; padding: 20mm !important;
+    }
+    .btn-gold, .close-modal, .sidebar, .main, .app, .sidebar-toggle-mobile { display: none !important; }
+}

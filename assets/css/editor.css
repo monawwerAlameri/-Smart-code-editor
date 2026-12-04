@@ -1,0 +1,50 @@
+/* ============================================================================
+   KODEX Studio — Editor Page Shell Styles (Light Porcelain & Cobalt)
+   ============================================================================ */
+
+@import url('./kodex-theme.css');
+
+.theme-select-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.theme-select {
+    background: #FFFFFF;
+    color: var(--kx-text-primary);
+    border: 1.5px solid var(--kx-border-strong);
+    padding: 0.42rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: var(--kx-transition);
+}
+
+.theme-select:focus,
+.theme-select:hover {
+    border-color: var(--kx-cobalt);
+}
+
+.CodeMirror {
+    height: 100%;
+    min-height: 440px;
+    font-family: var(--kx-font-mono);
+    font-size: 14px;
+    line-height: 1.65;
+    border-radius: 0;
+}
+
+.cm-s-eclipse.CodeMirror {
+    background: #FFFFFF;
+    color: #0F172A;
+}
+.cm-s-eclipse .CodeMirror-gutters {
+    background: #F8FAFC;
+    border-right: 1px solid #E2E8F0;
+}
+.cm-s-eclipse .CodeMirror-linenumber {
+    color: #94A3B8;
+}

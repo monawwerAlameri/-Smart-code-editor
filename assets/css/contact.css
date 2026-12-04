@@ -1,0 +1,44 @@
+/* ============================================================================
+   KODEX Studio — Contact Page Styles (Light Porcelain Theme)
+   ============================================================================ */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+}
+
+.contact-info-card {
+    background: #FFFFFF;
+    border: 1px solid var(--kx-border);
+    border-radius: 22px;
+    padding: var(--spacing-xl);
+    box-shadow: var(--kx-shadow-md);
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--kx-border);
+}
+
+.contact-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+.contact-icon {
+    width: 48px; height: 48px;
+    background: var(--kx-grad-brand);
+    color: #FFFFFF;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+}
+
+.contact-details h4 { color: var(--kx-text-primary); margin-bottom: 0.25rem; font-size: 1rem; }
+.contact-details p { color: var(--kx-text-secondary); margin: 0; font-size: 0.92rem; }
+
+@media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; }
+}
