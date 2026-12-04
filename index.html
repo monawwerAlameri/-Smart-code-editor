@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="KODEX Studio — An intelligent coding platform combining interactive code execution with AI-powered analysis. Learn programming with real-time feedback.">
+    <meta name="keywords" content="KODEX, coding studio, AI code analysis, CodeBERT, programming learning, code editor">
+    <title>KODEX Studio — Learn Programming with AI-Powered Feedback</title>
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/home-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="./index.html" class="navbar-brand">
+                <img src="./assets/images/logo.png" alt="KODEX Studio Logo" class="navbar-logo">
+                <span class="navbar-brand-text">KODEX</span>
+            </a>
+
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="navbar-item"><a href="./index.html" class="active">Home</a></li>
+                <li class="navbar-item"><a href="#features">Features</a></li>
+                <li class="navbar-item"><a href="./pages/about.html">About</a></li>
+                <li class="navbar-item"><a href="./pages/contact.html">Contact</a></li>
+                <li class="navbar-item"><a href="./pages/login.html" class="btn-nav-login">Login</a></li>
+                <li class="navbar-item"><a href="./pages/register.html" class="btn-nav-signup">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-kicker">
+                        <span class="dot-live"></span>
+                        AI-Powered Interactive Coding Studio
+                    </div>
+                    <h1 class="hero-title">Master Code Faster with <span>KODEX Studio</span></h1>
+                    <p class="hero-subtitle">
+                        Write, execute, and refine Python &amp; algorithms in a bright, real-time sandbox equipped with
+                        CodeBERT diagnostics and an intelligent AI mentor.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#features" class="btn-primary-custom">
+                            <i class="fa-solid fa-rocket"></i> Explore Platform
+                        </a>
+                        <a href="./pages/login.html" class="btn-outline-custom">
+                            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                        </a>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div>
+                            <div class="hero-metric-val">10K+</div>
+                            <div class="hero-metric-lbl">Active Learners</div>
+                        </div>
+                        <div>
+                            <div class="hero-metric-val">500+</div>
+                            <div class="hero-metric-lbl">Code Challenges</div>
+                        </div>
+                        <div>
+                            <div class="hero-metric-val">99.9%</div>
+                            <div class="hero-metric-lbl">Instant Feedback</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Interactive Code Preview Card -->
+                <div class="hero-terminal-card">
+                    <div class="hero-terminal-bar">
+                        <div class="terminal-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="terminal-file">main.py — KODEX Studio</span>
+                        <span class="terminal-badge">AI Verified ✓</span>
+                    </div>
+                    <pre class="hero-terminal-code"><code><span class="code-cm"># KODEX Studio · Smart Execution + AI Mentor</span>
+<span class="code-kw">def</span> <span class="code-fn">binary_search</span>(nums, target):
+    left, right = <span class="code-str">0</span>, <span class="code-fn">len</span>(nums) - <span class="code-str">1</span>
+    <span class="code-kw">while</span> left &lt;= right:
+        mid = (left + right) // <span class="code-str">2</span>
+        <span class="code-kw">if</span> nums[mid] == target:
+            <span class="code-kw">return</span> mid
+        <span class="code-kw">elif</span> nums[mid] &lt; target:
+            left = mid + <span class="code-str">1</span>
+        <span class="code-kw">else</span>:
+            right = mid - <span class="code-str">1</span>
+    <span class="code-kw">return</span> -<span class="code-str">1</span></code></pre>
+                    <div class="hero-terminal-output">
+                        <div class="ai-pill">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            KODEX AI Quality Score: 98 / 100
+                        </div>
+                        <div style="color:#475569;">Time Complexity: O(log n) · Space: O(1) · Zero lint issues</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" style="padding: 96px 0;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Why Choose KODEX Studio?</h2>
+                <p class="section-subtitle">
+                    A precision-crafted learning environment built to take you from core syntax to engineering mastery.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-3" style="margin-top: 2.5rem;">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3>AI-Powered Feedback</h3>
+                    <p style="margin-bottom: 1.4rem;">
+                        Get intelligent code analysis from CodeBERT &amp; Llama that goes beyond syntax errors,
+                        delivering clear, actionable suggestions.
+                    </p>
+                    <div>
+                        <span class="tech-badge">CodeBERT</span>
+                        <span class="tech-badge">AI Mentor</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:#ECFEFF;border-color:#A5F3FC;color:#0284C7;">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3>Real-Time Execution</h3>
+                    <p style="margin-bottom: 1.4rem;">
+                        Write and run code instantly inside an isolated, high-speed sandbox environment and inspect
+                        outputs immediately.
+                    </p>
+                    <div>
+                        <span class="tech-badge">Sandbox</span>
+                        <span class="tech-badge">Live Output</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:#FFF7ED;border-color:#FED7AA;color:#EA580C;">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3>Structured Courses</h3>
+                    <p style="margin-bottom: 1.4rem;">
+                        Progress through carefully curated Python &amp; CS tracks covering fundamentals, data
+                        structures, and object-oriented architecture.
+                    </p>
+                    <div>
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">Curriculum</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:#ECFDF5;border-color:#A7F3D0;color:#059669;">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3>Coding Challenges</h3>
+                    <p style="margin-bottom: 1.4rem;">
+                        Sharpen your problem-solving instincts with automated test suites across beginner, intermediate,
+                        and advanced tiers.
+                    </p>
+                    <div>
+                        <span class="tech-badge">Challenges</span>
+                        <span class="tech-badge">Auto-Judge</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>Progress Analytics</h3>
+                    <p style="margin-bottom: 1.4rem;">
+                        Visualize your coding streaks, daily heatmaps, mastery scores, and course completions in a
+                        crystal-clear workspace.
+                    </p>
+                    <div>
+                        <span class="tech-badge">Heatmaps</span>
+                        <span class="tech-badge">Insights</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:#FFF7ED;border-color:#FED7AA;color:#EA580C;">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3>Certificates &amp; Ranks</h3>
+                    <p style="margin-bottom: 1.4rem;">
+                        Climb the global leaderboard, unlock verified achievement badges, and earn printable KODEX
+                        certificates of excellence.
+                    </p>
+                    <div>
+                        <span class="tech-badge">Leaderboard</span>
+                        <span class="tech-badge">Certificates</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="steps-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">How KODEX Studio Works</h2>
+                <p class="section-subtitle">
+                    Four clean steps to accelerate your coding workflow and build real engineering confidence.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-4" style="margin-top: 2.5rem;">
+                <div class="step-container">
+                    <div class="step-number">1</div>
+                    <h4>Create Account</h4>
+                    <p>Set up your free KODEX Studio profile in seconds.</p>
+                </div>
+
+                <div class="step-container">
+                    <div class="step-number">2</div>
+                    <h4>Pick Your Track</h4>
+                    <p>Choose structured courses and challenges tailored to your level.</p>
+                </div>
+
+                <div class="step-container">
+                    <div class="step-number">3</div>
+                    <h4>Write &amp; Execute</h4>
+                    <p>Code in our smart editor with autocomplete, linting, and instant runs.</p>
+                </div>
+
+                <div class="step-container">
+                    <div class="step-number">4</div>
+                    <h4>Refine with AI</h4>
+                    <p>Receive personalized CodeBERT &amp; AI tutor insights to level up.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Courses Preview -->
+    <section style="padding: 96px 0;">
+        <div class="container">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.75rem; flex-wrap: wrap; gap: 20px;">
+                <div>
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 6px;">Popular Courses</h2>
+                    <p style="color: var(--kx-text-secondary); margin: 0;">Start your journey with our top-rated Python &amp; coding tracks</p>
+                </div>
+                <a href="./pages/courses.html" onclick="return guardedNav(event, './pages/courses.html')"
+                    class="btn-primary-custom" style="padding: 10px 24px; font-size: 0.96rem;">View All Courses →</a>
+            </div>
+
+            <div class="grid grid-cols-3" id="coursesGrid">
+                <div class="feature-card" style="padding:1.5rem;" id="skeletonCard1">
+                    <div style="height:150px;background:linear-gradient(135deg,#E2E8F0,#F1F5F9);border-radius:14px;margin-bottom:1.5rem;animation:pulse 1.5s ease-in-out infinite;"></div>
+                    <div style="height:14px;background:#E2E8F0;border-radius:6px;margin-bottom:0.75rem;width:60%;animation:pulse 1.5s ease-in-out infinite;"></div>
+                    <div style="height:20px;background:#E2E8F0;border-radius:6px;margin-bottom:1rem;animation:pulse 1.5s ease-in-out infinite;"></div>
+                    <div style="height:14px;background:#E2E8F0;border-radius:6px;width:75%;animation:pulse 1.5s ease-in-out infinite;"></div>
+                </div>
+                <div class="feature-card" style="padding:1.5rem;" id="skeletonCard2">
+                    <div style="height:150px;background:linear-gradient(135deg,#E2E8F0,#F1F5F9);border-radius:14px;margin-bottom:1.5rem;animation:pulse 1.5s ease-in-out infinite;"></div>
+                    <div style="height:14px;background:#E2E8F0;border-radius:6px;margin-bottom:0.75rem;width:60%;animation:pulse 1.5s ease-in-out infinite;"></div>
+                    <div style="height:20px;background:#E2E8F0;border-radius:6px;margin-bottom:1rem;animation:pulse 1.5s ease-in-out infinite;"></div>
+                    <div style="height:14px;background:#E2E8F0;border-radius:6px;width:75%;animation:pulse 1.5s ease-in-out infinite;"></div>
+                </div>
+                <div class="feature-card" style="padding:1.5rem;" id="skeletonCard3">
+                    <div style="height:150px;background:linear-gradient(135deg,#E2E8F0,#F1F5F9);border-radius:14px;margin-bottom:1.5rem;animation:pulse 1.5s ease-in-out infinite;"></div>
+                    <div style="height:14px;background:#E2E8F0;border-radius:6px;margin-bottom:0.75rem;width:60%;animation:pulse 1.5s ease-in-out infinite;"></div>
+                    <div style="height:20px;background:#E2E8F0;border-radius:6px;margin-bottom:1rem;animation:pulse 1.5s ease-in-out infinite;"></div>
+                    <div style="height:14px;background:#E2E8F0;border-radius:6px;width:75%;animation:pulse 1.5s ease-in-out infinite;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid grid-cols-4">
+                <div class="footer-section">
+                    <h4>KODEX Studio</h4>
+                    <p style="line-height: 1.8;">
+                        An intelligent coding studio combining interactive execution with AI-powered diagnostics.
+                        Learn, practice, and master programming with personalized insights.
+                    </p>
+                    <div style="display: flex; gap: 10px; margin-top: 1.25rem;">
+                        <a href="#" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./pages/courses.html">Courses</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="./pages/about.html">About Us</a></li>
+                        <li><a href="./pages/contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="./pages/help.html">Documentation</a></li>
+                        <li><a href="./pages/challenges.html">Coding Challenges</a></li>
+                        <li><a href="./pages/help.html">Help Center</a></li>
+                        <li><a href="./pages/leaderboard.html">Leaderboard</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p style="margin-bottom: 1.25rem;">Subscribe for new Python tracks and engineering tips.</p>
+                    <form style="display: flex; gap: 8px;" onsubmit="event.preventDefault();">
+                        <input type="email" placeholder="Email Address" class="form-control" style="padding: 10px 14px !important;">
+                        <button type="submit" class="btn btn-primary" style="padding: 10px 16px;">Join</button>
+                    </form>
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--kx-border); padding-top: 26px; margin-top: 44px; text-align: center; color: var(--kx-text-muted);">
+                <p style="margin:0;">&copy; 2026 KODEX Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop"
+        style="position: fixed; bottom: 28px; right: 28px; width: 46px; height: 46px; background: var(--kx-grad-brand); border: none; border-radius: 14px; color: white; font-size: 1.25rem; font-weight: 700; cursor: pointer; box-shadow: 0 10px 24px rgba(29,78,216,0.35); opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 1000;"
+        aria-label="Back to top">
+        ↑
+    </button>
+
+    <script src="./assets/js/main.js"></script>
+    <script src="./assets/js/api-client.js"></script>
+    <script>
+        function _isLoggedIn() {
+            return !!(localStorage.getItem('smartcode_user') || sessionStorage.getItem('smartcode_user'));
+        }
+
+        function guardedNav(event, destination) {
+            if (!_isLoggedIn()) {
+                event.preventDefault();
+                sessionStorage.setItem('redirect_after_login', destination);
+                window.location.href = './pages/login.html';
+                return false;
+            }
+            return true;
+        }
+
+        const LEVEL_GRADIENTS = {
+            beginner:     'linear-gradient(135deg, #1D4ED8, #0EA5E9)',
+            intermediate: 'linear-gradient(135deg, #0284C7, #10B981)',
+            advanced:     'linear-gradient(135deg, #EA580C, #F59E0B)',
+        };
+
+        const TAG_STYLES = [
+            { label: 'Popular',  style: 'background:#ECFDF5;color:#059669;border-color:#A7F3D0;' },
+            { label: 'Trending', style: 'background:#FFF7ED;color:#EA580C;border-color:#FED7AA;' },
+            { label: 'New',      style: 'background:#EFF6FF;color:#1D4ED8;border-color:#BFDBFE;' },
+        ];
+
+        const FALLBACK_COURSES = [
+            {
+                id: null, title: 'Python Fundamentals', level: 'beginner',
+                description: 'Master Python basics with 50+ lessons and hands-on projects. Perfect for beginners.',
+                rating: '4.9', reviews: '2.5K',
+            },
+            {
+                id: null, title: 'Python for Data Science', level: 'intermediate',
+                description: 'Master NumPy, Pandas, Matplotlib and data analysis techniques with hands-on projects.',
+                rating: '4.8', reviews: '1.8K',
+            },
+            {
+                id: null, title: 'Python Advanced & OOP', level: 'advanced',
+                description: 'Master advanced Python concepts, object-oriented programming, decorators, and design patterns.',
+                rating: '4.7', reviews: '980',
+            },
+        ];
+
+        function _buildCard(course, index) {
+            const gradient = LEVEL_GRADIENTS[course.level?.toLowerCase()] || LEVEL_GRADIENTS.beginner;
+            const levelLabel = course.level
+                ? course.level.charAt(0).toUpperCase() + course.level.slice(1)
+                : 'Beginner';
+            const tag = TAG_STYLES[index] || TAG_STYLES[2];
+            const rating  = course.rating  || '4.8';
+            const reviews = course.reviews || '1K';
+            const dest = course.id
+                ? `./pages/course-detail.html?id=${course.id}`
+                : './pages/course-detail.html';
+
+            return `
+                <div class="feature-card" style="padding:1.5rem;">
+                    <div style="height:150px;background:${gradient};border-radius:14px;margin-bottom:1.4rem;display:flex;align-items:center;justify-content:center;font-size:4rem;">
+                        <i class="fa-brands fa-python" style="color:white;"></i>
+                    </div>
+                    <div style="display:flex;gap:0.5rem;margin-bottom:0.9rem;">
+                        <span class="tech-badge">${levelLabel}</span>
+                        <span class="tech-badge" style="${tag.style}">${tag.label}</span>
+                    </div>
+                    <h3>${course.title}</h3>
+                    <p style="margin-bottom:1.4rem;">${course.description}</p>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span style="color:#64748B;font-size:0.875rem;font-weight:600;">★ ${rating} (${reviews} reviews)</span>
+                        <a href="${dest}"
+                           onclick="return guardedNav(event, '${dest}')"
+                           class="btn-primary-custom"
+                           style="padding:9px 18px;font-size:0.88rem;">Start Course</a>
+                    </div>
+                </div>`;
+        }
+
+        async function loadCourses() {
+            const grid = document.getElementById('coursesGrid');
+            if (!grid) return;
+            try {
+                const res = await window.API.courses.list();
+                const courses = (res.courses || []).slice(0, 3);
+                grid.innerHTML = (courses.length > 0 ? courses : FALLBACK_COURSES).map((c, i) => _buildCard(c, i)).join('');
+            } catch {
+                grid.innerHTML = FALLBACK_COURSES.map((c, i) => _buildCard(c, i)).join('');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadCourses);
+
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+
+            const backToTopButton = document.getElementById('backToTop');
+            if (backToTopButton) {
+                if (window.scrollY > 300) {
+                    backToTopButton.style.opacity = '1';
+                    backToTopButton.style.visibility = 'visible';
+                } else {
+                    backToTopButton.style.opacity = '0';
+                    backToTopButton.style.visibility = 'hidden';
+                }
+            }
+        });
+
+        const navbarToggle = document.getElementById('navbarToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+        if (navbarToggle && navbarMenu) {
+            navbarToggle.addEventListener('click', () => {
+                navbarMenu.classList.toggle('active');
+                document.body.style.overflow = navbarMenu.classList.contains('active') ? 'hidden' : '';
+            });
+            navbarMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navbarMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+        }
+
+        const backToTopButton = document.getElementById('backToTop');
+        if (backToTopButton) {
+            backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+    </script>
+</body>
+
+</html>

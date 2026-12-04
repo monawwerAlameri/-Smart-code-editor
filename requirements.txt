@@ -1,0 +1,12 @@
+flask
+flask-cors
+transformers
+torch
+sentencepiece
+accelerate
+numpy
+python-dotenv
+PyMySQL
+cryptography
+jedi
+ruff
